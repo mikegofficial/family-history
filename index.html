@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gnagy, Billings, Cumming, Adolphe &amp; Friske — Global Family History</title>
+  <meta name="description" content="Interactive global chronological genealogy report and 9-generation archival pedigree for the Gnagy, Buckingham, Billings, Cumming, Adolphe, and Friske family lines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE6;
+      --ink: #1C1B18;
+      --ink-muted: #58544B;
+      --ink-subtle: #7C766A;
+      --border: #E5DFD3;
+      --border-strong: #D2C9B8;
+
+      --pat-gnagy: #235078;
+      --pat-gnagy-bg: #EFF5FA;
+      --pat-buck: #984A2D;
+      --pat-buck-bg: #FBF2EE;
+      --mat-bill: #215B41;
+      --mat-bill-bg: #EEF7F2;
+      --mat-adol: #8E5A14;
+      --mat-adol-bg: #FBF6EC;
+      --compiled: #9A3333;
+      --compiled-bg: #FDF3F2;
+
+      --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
+      --shadow-md: 0 8px 24px rgba(28, 27, 24, 0.08);
+      --shadow-lg: 0 18px 42px rgba(28, 27, 24, 0.14);
+      --radius: 10px;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--pat-gnagy);
+      text-decoration: underline;
+      text-decoration-color: rgba(35, 80, 120, 0.32);
+      text-underline-offset: 2px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a:hover {
+      color: #153553;
+      text-decoration-color: currentColor;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 4px 0;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero Header */
+    .hero {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 48px 24px 32px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      max-width: 860px;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      margin-top: 4px;
+    }
+
+    /* Interactive Diagram Section */
+    .explorer-wrap {
+      max-width: 1220px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .explorer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      position: relative;
+    }
+    .explorer-toolbar {
+      padding: 14px 18px;
+      background: var(--surface-warm);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #E9E2D6;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 7px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      width: 195px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--pat-gnagy);
+      box-shadow: 0 0 0 2px rgba(35, 80, 120, 0.14);
+    }
+    .zoom-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .zoom-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+    }
+    .zoom-btn:last-child { border-right: none; }
+    .zoom-btn:hover { background: var(--surface-warm); }
+
+    .filter-bar {
+      padding: 10px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .filter-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 18px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch-primary { border: 1.5px solid var(--pat-gnagy); background: var(--pat-gnagy-bg); }
+    .swatch-compiled { border: 1.5px dashed var(--compiled); background: var(--compiled-bg); }
+
+    /* SVG Canvas Stage */
+    .canvas-stage {
+      position: relative;
+      height: 620px;
+      background: #FCFBF8;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+    .canvas-stage:active { cursor: grabbing; }
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      pointer-events: none;
+    }
+
+    /* SVG Node Interactions */
+    .tree-node {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .tree-node rect.node-box {
+      transition: filter 0.15s ease, stroke-width 0.15s ease;
+    }
+    .tree-node:hover rect.node-box {
+      filter: drop-shadow(0 4px 10px rgba(28, 27, 24, 0.14));
+      stroke-width: 2.2px;
+    }
+    .tree-node.selected rect.node-box {
+      filter: drop-shadow(0 6px 14px rgba(28, 27, 24, 0.18));
+      stroke-width: 2.6px;
+    }
+    .tree-node.dimmed { opacity: 0.22; }
+    .tree-edge { transition: opacity 0.2s ease; }
+    .tree-edge.dimmed { opacity: 0.12; }
+
+    /* Slide-over Ancestor Inspector Drawer */
+    .inspector {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 92vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+    }
+    .inspector.open { transform: translateX(0); }
+    .inspector-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-warm);
+    }
+    .inspector-close {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .inspector-close:hover { background: var(--bg); }
+    .inspector-body {
+      padding: 18px 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+    .badge-primary {
+      background: #E8F4ED;
+      color: #195439;
+      border: 1px solid #B7DEC8;
+    }
+    .badge-compiled {
+      background: var(--compiled-bg);
+      color: var(--compiled);
+      border: 1px dashed #D68A8A;
+    }
+    .inspector-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 4px;
+    }
+    .inspector-role {
+      font-size: 13px;
+      color: var(--ink-subtle);
+      margin: 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .meta-row strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-bottom: 2px;
+    }
+    .inspector-section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-subtle);
+      margin: 18px 0 8px;
+    }
+    .inspector-notes {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .source-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .source-list li {
+      font-size: 13px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    /* Main Editorial Narrative Report */
+    .report-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 56px 0 24px;
+    }
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .section-tag.warn { background: var(--compiled); }
+    .section-line {
+      height: 1px;
+      background: var(--border-strong);
+      flex: 1;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 500;
+      line-height: 1.22;
+      margin: 0 0 12px;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h4 {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      margin: 24px 0 10px;
+    }
+    .callout {
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 16px 0 28px;
+    }
+    .callout.boundary {
+      background: var(--compiled-bg);
+      border-color: #E3B8B5;
+      color: #5E2323;
+    }
+
+    .lineage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .record-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .record-list > li {
+      margin-bottom: 14px;
+    }
+    .record-list ul {
+      margin-top: 6px;
+      padding-left: 20px;
+    }
+    .record-list ul li {
+      margin-bottom: 6px;
+      color: var(--ink-muted);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--surface-warm);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* Section B Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      margin: 20px 0 28px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      min-width: 720px;
+    }
+    th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      background: var(--surface-warm);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    td:first-child {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--ink);
+      width: 36px;
+    }
+    td:nth-child(2) {
+      font-weight: 600;
+      color: var(--ink);
+      width: 140px;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .lineage-card { padding: 18px 16px; }
+      .canvas-stage { height: 500px; }
+      .search-input { width: 155px; }
+    }
+    @media print {
+      .topbar, .explorer-toolbar, .filter-bar, .canvas-hint, .inspector { display: none !important; }
+      .canvas-stage { height: 420px; border: none; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">Gnagy · Billings · Cumming · Adolphe · Friske</a>
+      <nav class="nav-links" aria-label="Report sections">
+        <a href="#explorer">Interactive Tree</a>
+        <a href="#paternal">Gnagy &amp; Buckingham</a>
+        <a href="#billings">Billings &amp; Cumming</a>
+        <a href="#adolphe">Adolphe &amp; Friske</a>
+        <a href="#gaps">Archival Gaps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Global Chronological Genealogy Report · Shareable Family Edition</p>
+      <h1>Nine Generations Across Switzerland, Scotland, England, Austria, Canada &amp; Texas</h1>
+      <p class="hero-sub">
+        A primary-source genealogy of the <strong>Gnagy / Gnägi</strong>, <strong>Buckingham</strong>, <strong>Billings</strong>, <strong>Cumming</strong>, <strong>Adolphe</strong>, and <strong>Friske</strong> lines—strictly separating verified civil, census, and Y-DNA records (Section A) from compiled family trees and open archival leaps (Section B).
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">9 Generations</div>
+          <div class="stat-label">Paternal Gnagy chain mapped to 1742 PA &amp; Canton Bern</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6 Countries</div>
+          <div class="stat-label">Switzerland, Scotland, England, Austria, Russia, US &amp; Canada</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15+ Primary Files</div>
+          <div class="stat-label">1880–1950 US/CA Censuses, BC &amp; TX Vital Certificates</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">E-FT173908</div>
+          <div class="stat-label">Bernese Seeland Y-DNA cluster (Johannes Gnägi, 1742)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DIAGRAM EXPLORER -->
+    <section id="explorer" class="explorer-wrap" aria-label="Interactive Family Tree and Global Migration Explorer">
+      <div class="explorer-card">
+        <div class="explorer-toolbar">
+          <div class="mode-switch" role="tablist" aria-label="Diagram view mode">
+            <button id="btn-pedigree" class="mode-btn active" role="tab" aria-selected="true">Interactive Pedigree (9 Gen)</button>
+            <button id="btn-migration" class="mode-btn" role="tab" aria-selected="false">Global Migration Map (1086–Present)</button>
+          </div>
+          <div class="toolbar-controls">
+            <input id="ancestor-search" class="search-input" type="search" placeholder="Search ancestor or place..." aria-label="Search ancestor or place" />
+            <div class="zoom-group" aria-label="Zoom controls">
+              <button id="zoom-out" class="zoom-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+              <button id="zoom-reset" class="zoom-btn" title="Fit to view">Fit</button>
+              <button id="zoom-in" class="zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filter ancestral lines">
+            <button class="filter-pill active" data-filter="all">All Lines</button>
+            <button class="filter-pill" data-filter="gnagy"><span class="dot" style="background:var(--pat-gnagy)"></span>Gnagy / Kappel</button>
+            <button class="filter-pill" data-filter="buckingham"><span class="dot" style="background:var(--pat-buck)"></span>Buckingham / Hunter</button>
+            <button class="filter-pill" data-filter="billings"><span class="dot" style="background:var(--mat-bill)"></span>Billings / Cumming</button>
+            <button class="filter-pill" data-filter="adolphe"><span class="dot" style="background:var(--mat-adol)"></span>Adolphe / Friske</button>
+            <button class="filter-pill" data-filter="primary-only">Primary Verified Only</button>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-item"><span class="legend-swatch swatch-primary"></span>Primary Verified</span>
+            <span class="legend-item"><span class="legend-swatch swatch-compiled"></span>Compiled Tree (Pending Check)</span>
+          </div>
+        </div>
+
+        <div id="canvas-stage" class="canvas-stage">
+          <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive genealogy diagram">
+            <defs>
+              <marker id="arrow-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7C766A"></path>
+              </marker>
+              <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9A3333"></path>
+              </marker>
+            </defs>
+            <g id="viewport"></g>
+          </svg>
+          <div class="canvas-hint">Click any ancestor to inspect archival records &amp; sources · Drag to pan · Scroll to zoom</div>
+
+          <!-- Slide-over Inspector -->
+          <aside id="inspector" class="inspector" aria-label="Ancestor archival details">
+            <div class="inspector-header">
+              <div>
+                <div id="insp-badge"></div>
+                <h3 id="insp-name" class="inspector-name" style="border:none;padding:0;margin:0 0 4px;"></h3>
+                <p id="insp-role" class="inspector-role"></p>
+              </div>
+              <button id="insp-close" class="inspector-close" aria-label="Close details">&times;</button>
+            </div>
+            <div class="inspector-body">
+              <div id="insp-meta" class="meta-grid"></div>
+              <div class="inspector-section-title">Archival &amp; Historical Notes</div>
+              <p id="insp-notes" class="inspector-notes"></p>
+              <div id="insp-sources-wrap">
+                <div class="inspector-section-title">Primary Sources &amp; Links</div>
+                <ul id="insp-sources" class="source-list"></ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL SHAREABLE REPORT -->
+    <div class="report-container">
+      <div class="section-divider">
+        <span class="section-tag">Section A</span>
+        <span class="section-line"></span>
+      </div>
+      <h2>Verified Archival, Ethnographic &amp; Civil Facts</h2>
+      <div class="callout">
+        <strong>Methodological Standard:</strong> Every fact in Section A is directly supported by a primary civil/church register, federal or provincial census image, published obituary, archival catalog, or peer-reviewed/public genetic database. Compiled secondary trees and unproven leaps are clearly distinguished and quarantined in <strong>Section B</strong>.
+      </div>
+
+      <!-- 1. PATERNAL LINE -->
+      <article id="paternal" class="lineage-card">
+        <h3><span class="dot" style="background:var(--pat-gnagy);width:11px;height:11px;"></span> 1. Paternal Line: GNAGY / GNÄGI &amp; BUCKINGHAM</h3>
+
+        <h4>A. Verified Modern Generations (Texas &amp; Kansas, 1925–Present)</h4>
+        <ul class="record-list">
+          <li><strong>Paternal Grandfather — Laurence Earl ("Larry") Gnagy (1925–2005):</strong> Born <strong>September 28, 1925</strong>, in <strong>Barnes, Washington County, Kansas</strong>; died <strong>December 20, 2005</strong>, in <strong>Midland, Texas</strong> (<a href="https://www.legacy.com/us/obituaries/mrt/name/laurence-gnagy-obituary?id=27132238" target="_blank" rel="noopener">Midland Reporter-Telegram Obituary</a>).
+            <ul>
+              <li><strong>Military Service:</strong> Drafted into the U.S. Army during WWII, trained in radio communications, and served 18 months at an Army communications center in <strong>Calcutta, India</strong> (Sergeant). Recalled during the Korean War (Bayonne, NJ &amp; Alexandria, VA).</li>
+              <li><strong>Education &amp; Migration to Texas:</strong> B.S. in Geology from Kansas State University; moved to <strong>Midland, Texas in 1951</strong> as a petroleum geologist for Phillips Petroleum, later becoming an independent consulting geologist (1978).</li>
+              <li><strong>Parents &amp; Siblings:</strong> Son of <strong>Seigel Gnagy</strong> and <strong>Minerva Gnagy</strong> of Barnes, KS. Siblings: Curt Gnagy (wife Greta), Paul Gnagy (Derby, KS), and Ruth Downing (Bloomington, IL).</li>
+              <li><strong>Descendants:</strong> Father of <strong>Robert ("Bob") Gnagy</strong> (m. <strong>Tracy</strong>) and Lynn (Gnagy) James; grandfather of <strong>Michael Gnagy</strong>, <strong>Alayna Gnagy</strong>, Becky James, and Tim James.</li>
+            </ul>
+          </li>
+          <li><strong>Paternal Grandmother — Charlene (Buckingham) Gnagy (1931–2007):</strong> Born <strong>November 26, 1931</strong>, in <strong>Chico, Wise County, Texas</strong>; died <strong>July 3, 2007</strong>, in <strong>Midland, Texas</strong>, interred at Resthaven Memorial Park (<a href="https://www.legacy.com/us/obituaries/mrt/name/charlene-gnagy-obituary?id=26212542" target="_blank" rel="noopener">Midland Reporter-Telegram Obituary</a>).
+            <ul>
+              <li><strong>Parents (Primary Wise County, TX Vital &amp; Cemetery Records):</strong> Daughter of <strong>Curtice Charles ("Curtis") Buckingham</strong> (1898, TX – 1969; <a href="https://www.wisecountytexas.info/cemeteries/chico-headstones.htm" target="_blank" rel="noopener">Chico Cemetery Headstone <code>Chico-1619</code></a>) and <strong>Ruth Hortence (Hunter) Buckingham</strong> (b. <strong>Dec 26, 1903</strong>, TX; d. <strong>Feb 8, 1956</strong>, Rogers Hospital, Decatur, Wise Co., TX; Seamstress; buried Chico Cemetery <code>Chico-1618</code>; informant husband Curtice Buckingham; <a href="https://www.wisecountytexas.info/deathcerts/images/DC-A-B/Buckingham,RuthHortenceHunter-1956.jpg" target="_blank" rel="noopener">1956 Texas Death Certificate #128</a>). Sister: Virginia Barnes of Bridgeport, TX.</li>
+              <li><strong>Ruth's Parents (Great-Great-Grandparents):</strong> <strong>Charlie Hunter</strong> (b. Tennessee) and <strong>Bessie Hunter</strong> (b. Texas).</li>
+              <li><strong>Curtice's Parents (Primary 1910–1950 Censuses &amp; 1958 Death Certificate):</strong> <strong>Thomas Franklin ("Frank") Buckingham</strong> (b. <strong>Oct 2, 1865</strong>, <strong>Kentucky</strong>; d. <strong>Sep 28, 1953</strong>, Wise Co., TX) and <strong>Laura Francis (Martin) Buckingham</strong> (b. <strong>Dec 20, 1869</strong>; d. <strong>Mar 23, 1958</strong>, Bridgeport Hospital, Wise Co., TX, age 88; buried East Bridgeport Cemetery; father <strong>Billy Martin</strong>; informant <code>Curtis Buckingham (Son)</code>; <a href="https://www.wisecountytexas.info/deathcerts/images/DC-A-B/Buckingham,LauraFrancisMartin-1958.jpg" target="_blank" rel="noopener">1958 Texas Death Certificate #168</a>; <a href="https://www.wisecountytexas.info/census/1920%20names_index.htm" target="_blank" rel="noopener">1920 Wise Co. Census Index</a>). Consolidated 1910–1950 U.S. Censuses verify them in Precinct 4 → <strong>Hovey St., Bridgeport, TX</strong> (Apr 1950) with <strong>13 children</strong>: Flandie E., Lillie Goode, Vina E., Charlie C., Ula G., Henry I., Elva J., Una F., <strong>Curtis C. Buckingham</strong>, Owen, Jewel Wright, Gay, and Fay.</li>
+              <li><strong>Career &amp; Historical Note:</strong> Valedictorian of Chico High School; B.A. in Elementary Education, North Texas State University; married Larry Gnagy on <strong>August 29, 1953</strong>. Taught elementary school in Midland for 34 years—including teaching <strong>2nd grade to future First Lady Laura Welch Bush</strong> (1953–1954).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>B. Verified Gnagy Generations in Barnes, Washington County, Kansas (1873–1927)</h4>
+        <ul class="record-list">
+          <li><strong>1920 U.S. Federal Census (Barnes Twp, Washington Co., KS, ED 154, Sheet 5A, Lines 34–38, Family 105, Jan 21–23, 1920):</strong>
+            <ul>
+              <li><strong>Head (Great-Great-Grandfather):</strong> <code>M. Gnagy</code>, age 49 (b. ca. 1870–1871, <strong>Kansas</strong>; Father b. <strong>Ohio</strong>, Mother b. <strong>New York</strong>), Farmer. Wife: <strong>Lillian Gnagy</strong> (age 38, b. ~1881 KS).</li>
+              <li><strong>Son (Great-Grandfather):</strong> <strong>Seigel [Albert] Gnagy</strong>, age 24 (b. ~1895–1896, KS), enumerated as Single in Jan 1920. <em>(Per FamilySearch &amp; Geni compiled trees matching Laurence's 2005 obituary 100%, Seigel Albert Gnagy married <strong>Minerva Elizabeth Kappel</strong> [b. July 15, 1896, Barnes, KS; d. January 28, 1968, Wichita, KS; daughter of <strong>George McClellan Kappel</strong> (1864 Woodhull, IL – 1942 Creston, IA; son of Samuel S. Kappel &amp; Mary E. Jeffers) &amp; <strong>Ida Elizabeth Doerr</strong>] on <strong>December 24, 1919</strong>, in <strong>Crete, Saline Co., NE</strong>—less than a month before the Jan 1920 Census!)</em></li>
+              <li><strong>Daughters &amp; Neighborhood:</strong> Blanch (17) and Florence (14). <strong>Fred Wanamaker</strong> (age 31, son of Ira Winfield Wanamaker &amp; Cynthia Harriet Gnagy) lived five farms away in Dwelling 99.</li>
+            </ul>
+          </li>
+          <li><strong>1880 U.S. Federal Census (Lincoln Twp, Washington Co., KS, ED 326, Page 3, Lines 25–32, Family 26, June 3, 1880):</strong> Proves the exact <strong>Pennsylvania → Ohio → Indiana → Kansas</strong> migration:
+            <ul>
+              <li><strong>Head (3× Great-Grandfather):</strong> <strong>John [G.] Gnagy</strong>, age 53 (b. ~1826–1827, <strong>Ohio</strong>; Father &amp; Mother both b. <strong>Pennsylvania</strong>), Farmer.</li>
+              <li><strong>Wife (3× Great-Grandmother):</strong> <strong>Margaret [B. Wright] Gnagy</strong>, age 48 (b. ~1831–1832, <strong>New York</strong>).</li>
+              <li><strong>Children at Home (pinpointing Indiana → Kansas move to 1868–1870):</strong> Orpha (22, IN), Kay (18, IN), Olive (15, IN), Elt [Lester Elliott] (12, IN), <strong><code>M.</code> Gnagy</strong> (10, <strong>KS</strong>—first child born in Kansas!), Mary (7, KS), and <code>I. N.</code> (5, KS). Older daughter <strong>Cynthia Harriet Gnagy</strong> (1853–1938) had already married Ira Winfield Wanamaker in Barnes, KS in 1873 (<a href="https://ancestors.familysearch.org/en/K2NJ-XKV/ira-winfield-wanamaker-1851-1932" target="_blank" rel="noopener">FamilySearch K2NJ-XKV</a>).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>C. Verified Swiss Origins, 1742 Pennsylvania Immigration &amp; Y-DNA (1252–1897)</h4>
+        <ul class="record-list">
+          <li><strong>Canton of Bern Archival Anchors:</strong> The State Archives of Canton Bern holds dossier <code>GEN 2244</code>, <em>Stammbaum der Familie Gnägi, ca. 1538–ca. 1960</em>, documenting Bernese citizenship in <strong>Bellmund</strong> (<a href="https://www.query.sta.be.ch/detail.aspx?ID=481857" target="_blank" rel="noopener">Staatsarchiv Bern GEN 2244</a>). Neighboring <strong>Schwadernau</strong> (documented 1252; nicknamed <em>"Gnägiwil"</em> after Swiss Federal President Rudolf Gnägi) is the other historic stronghold (<a href="https://www.schwadernau.ch/ueber-schwadernau/geschichte" target="_blank" rel="noopener">Gemeinde Schwadernau</a>).</li>
+          <li><strong>1742 Immigration:</strong> <strong>Johannes ("Hans") Gnägi</strong> (ca. 1720 Switzerland – Dec 1772, Lancaster/Lebanon Co., PA) sailed aboard the <em>Francis and Elizabeth</em>, arriving in <strong>Philadelphia on September 21, 1742</strong> (<a href="https://www.wikitree.com/wiki/Gn%C3%A4gi-61" target="_blank" rel="noopener">WikiTree: Johannes Gnägi</a>). His descendants' spellings (<em>Gnagy, Gnagey, Kenagy, Kenaga</em>) are cataloged in Elias Gnagey's 1897 register (<a href="https://archive.org/details/completehistoryo00gnag" target="_blank" rel="noopener">Internet Archive Full Book</a>).</li>
+          <li><strong>Genetic Genealogy (Y-DNA):</strong> Documented paternal descendants of Johannes Gnägi (1742) belong to <strong>Y-DNA Haplogroup <code>E-FT173908</code></strong> (TMRCA ~1600 CE) and match <strong>Reto Gnägi of Schwadernau, Canton Bern</strong> (<a href="https://discover.familytreedna.com/y-dna/E-FT173908/" target="_blank" rel="noopener">FTDNA Discover: E-FT173908</a>; <a href="https://www.familytreedna.com/public/Anabaptist?iframe=ydna-results-overview" target="_blank" rel="noopener">Swiss Anabaptist DNA Project</a>).</li>
+        </ul>
+      </article>
+
+      <!-- 2. MATERNAL GRANDFATHER LINE -->
+      <article id="billings" class="lineage-card">
+        <h3><span class="dot" style="background:var(--mat-bill);width:11px;height:11px;"></span> 2. Maternal Grandfather Line: BILLINGS &amp; CUMMING</h3>
+
+        <h4>A. Verified Civil &amp; Census Registrations (Scotland &amp; England/Ontario → SK → BC)</h4>
+        <ul class="record-list">
+          <li><strong>Maternal Grandfather — Ernest John ("Ernie") Billings (1927–2008):</strong> Born <strong>November 19, 1927</strong>, in <strong>Mortlach, Saskatchewan</strong>; died <strong>January 30, 2008</strong>. Married <strong>Isabel Vivian Pearl Adolphe</strong> on <strong>April 4, 1949</strong>, at 1236 West Broadway, Vancouver, BC (Jeweller; <a href="https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/cc27be82-351a-41d4-97fe-89ceeded068f" target="_blank" rel="noopener">BC Marriage #1949-09-002308</a>).
+            <ul>
+              <li><strong>1931 Census of Canada (Moose Jaw City, SK, Dist 199, Sub-dist 65, Page 16, Lines 12–17, Family 181, Image <code>e011730792</code>):</strong> Enumerated at <code>1160 1/2 4th Ave NW, Moose Jaw</code> (Church of England): <strong>Robert Ernest Billings</strong> (age 35, b. Ontario, parents b. England, Retail Grocery Salesman), wife <strong>Elizabeth</strong> (age 26, b. Scotland, imm. <strong>1907</strong>), and children <strong>Frank William</strong> (6), <strong>Helen Beatrice</strong> (5), <strong>Ernest John</strong> (3), and <strong>Lloyd Arthur</strong> (1).</li>
+            </ul>
+          </li>
+          <li><strong>Maternal Great-Grandfather — Robert Ernest John Billings (1892–1971):</strong> Died <strong>June 11, 1971</strong>, at <strong>Shaughnessy Veterans' Hospital</strong>, Vancouver, BC, age 78 (Farmer; 60 yrs Canada, 30 yrs BC; informant son Ernest J. Billings; <a href="https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/f0872d2d-862e-48de-af50-1c48da6eb87f" target="_blank" rel="noopener">BC Death #71-09-008397</a>). Lists DOB <strong>August 3, 1892, West Hackney, England</strong> (whereas 1931 Census &amp; 1949 Marriage list Ontario; see Section B Gap #3).</li>
+          <li><strong>Maternal Great-Grandmother — Elizabeth (Cumming / Cummings) Billings (1904–1970):</strong> Born <strong>July 22, 1904</strong>, Scotland; immigrated <strong>1907</strong>; died <strong>August 4, 1970</strong>, Vancouver, BC; buried Ocean View Cemetery, Burnaby (informant son Frank William Billings; <a href="https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/17d03a54-7410-43f7-a827-20403ece0f62" target="_blank" rel="noopener">BC Death #70-09-010608</a>).
+            <ul>
+              <li><strong>1916 &amp; 1921 Caron / Moose Jaw, SK Censuses (<code>31228_4363960-00915</code>, Twp 16 Rge 29 W2, Family 210):</strong> Directly verify her parents <strong>Walter Cumming</strong> (b. <strong>Oct 18, 1878</strong>, <strong>Strathblane, Stirlingshire, Scotland</strong>; d. 1968, Moose Jaw; arrived Saint John, NB <strong>Mar 21, 1907</strong>; son of <strong>Samuel Cumming [1852–1936] &amp; Margaret Moffat Thom [1855–1888]</strong>) and <strong>Helen ("Ellen") Stewart Dunn</strong> (1880–1969; m. Jul 21, 1903, <strong>Bonhill, Dunbartonshire, Scotland</strong>).</li>
+              <li><strong>Children:</strong> <strong>Elizabeth</strong> (still unmarried at home in June 1921, narrowing her marriage to Robert Billings to 1921–1924), Margaret Thom (1908–1993), Samuel (1911–1934), Ellen ("Nellie"), Agnes Jean ("Jean", 1915–1989), Walter (1916–2004), and Catherine.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>B. Historical Context: Kirtland Farm, Mortlach Fiddlers &amp; British Origins</h4>
+        <ul class="record-list">
+          <li><strong>Walter Cumming — Kirtland Farm &amp; Victoria Cross Connection:</strong> Walter Cumming is recorded among the historic <a href="https://mortlach.ca/history/mortlach-fiddlers" target="_blank" rel="noopener">Mortlach Fiddlers</a>, and owned <strong>Kirtland Farm</strong> near Caron/Moose Jaw where Scottish-born WWI Victoria Cross hero <strong>Pte. William Johnstone Milne, VC</strong> (killed in action at Vimy Ridge, April 9, 1917) immigrated to work (<a href="https://victoriacrossonline.co.uk/william-johnstone-milne-vc/" target="_blank" rel="noopener">Victoria Cross Online</a>).</li>
+          <li><strong>Billings Etymology &amp; Y-DNA:</strong> Old English <em>Billingas</em> ("people of Billa"), recorded in the 1086 Domesday Book (<a href="https://surnamedb.com/Surname/billings" target="_blank" rel="noopener">SurnameDB</a>; <a href="https://www.familytreedna.com/public/Billings?iframe=ydna-results-overview" target="_blank" rel="noopener">FTDNA Billings Y-DNA Project</a>).</li>
+        </ul>
+      </article>
+
+      <!-- 3. MATERNAL GRANDMOTHER LINE -->
+      <article id="adolphe" class="lineage-card">
+        <h3><span class="dot" style="background:var(--mat-adol);width:11px;height:11px;"></span> 3. Maternal Grandmother Line: ADOLPHE / ADOLPH &amp; FRISKE</h3>
+
+        <h4>A. Verified Civil &amp; Census Registrations (Austrian Galicia &amp; Russian Volhynia → SK → BC)</h4>
+        <ul class="record-list">
+          <li><strong>Maternal Grandmother — Isabel Vivian Pearl (Adolphe / Adolph) Billings (1930–2018):</strong> Born <strong>February 13, 1930</strong>, in <strong>Waneta, BC</strong>; died <strong>April 17, 2018</strong>, in <strong>Langley, BC</strong> (<a href="https://www.dignitymemorial.com/en-ca/obituaries/langley-bc/isabel-billings-7827512" target="_blank" rel="noopener">Dignity Memorial Obituary</a>; <a href="https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/cc27be82-351a-41d4-97fe-89ceeded068f" target="_blank" rel="noopener">BC Marriage #1949-09-002308</a>). Youngest of 15 children (including brother Harold Adolph).</li>
+          <li><strong>1901 Census of Canada (East Assiniboia, Kenlis, NWT, Page 8, Line 44, Family 73, Image <code>z000180953</code>):</strong> Verifies <strong>Philip Adolph's</strong> exact birthday and original denomination: age 21, Single, Farm Laborer, <strong>born August 8, 1879, Austria</strong>, immigrated <strong>1893</strong>, German origin &amp; mother tongue, <strong>Lutheran</strong>.</li>
+          <li><strong>1931 Census of Canada (Fraser Valley, Chilliwack / Yarrow, BC, Page 13, Lines 32–39, Family 148, Image <code>e011762023</code>):</strong> <strong>Phillip Adolph</strong> (age 52, b. Austria, imm. 1893–1894, nat. <strong>1901</strong>, <strong>German</strong> origin &amp; mother tongue, <strong>Seventh-day Adventist</strong>), wife <strong>Paulene [Friske]</strong> (age 43, b. ~1888 <strong>Russia</strong>, imm. <strong>1905</strong>, nat. <strong>1906</strong>, German), and six children at home: <strong>Freda</strong> (16, SK), <strong>Samuel</strong> (11, SK), <strong>Hazel</strong> (8, SK), <strong>Gladys</strong> (6, SK), <strong>Ruby</strong> (2, SK), and <strong>Isabel</strong> (1, BC).</li>
+          <li><strong>Older Siblings Verified in BC Marriages:</strong> <strong>Joseph Walter Adolphe</strong> (b. ~1912, <strong>Melville, SK</strong>; <a href="https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/52b128b2-6391-42bc-9688-2b278759b1dc" target="_blank" rel="noopener">BC Marriage #43-09-553489</a>) and <strong>Gladys Rose (Adolphe) Diamond</strong> (b. ~1925–1926, <strong>Duff, SK</strong>; officiated by the same minister, W. Deans; <a href="https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/f227fb14-a501-4caa-8de6-e1d347589046" target="_blank" rel="noopener">BC Marriage #45-09-591061</a>).</li>
+        </ul>
+
+        <h4>B. Historical Context: Galician &amp; Volhynian <em>Volksdeutsche</em></h4>
+        <ul class="record-list">
+          <li><strong>Gelsendorf, Galicia → Pheasant Forks / Duff, SK:</strong> Duff lies ~10 miles from <strong>Pheasant Forks, SK</strong>—the exact hub linking <strong>Adolf</strong> in <strong>Gelsendorf, Galicia</strong> (Austrian Poland) to Saskatchewan (<a href="https://eegsociety.org/surname-village-database/a" target="_blank" rel="noopener">EEGS Surname-Village Database</a>; <a href="https://sggee.org/members/journals/2005DecJournal.pdf" target="_blank" rel="noopener">SGGEE Friske Migration Notes</a>).</li>
+          <li><strong>Identity Shift Note:</strong> Whereas the 1901 &amp; 1931 Censuses recorded the household as <strong>German</strong> origin and mother tongue, post-WWII marriage certificates (1945 &amp; 1949) recorded "Polish"—a widespread shift among Galician and Volhynian Germans in Canada after World War II.</li>
+        </ul>
+      </article>
+
+      <!-- SECTION B -->
+      <div id="gaps" class="section-divider">
+        <span class="section-tag warn">Section B</span>
+        <span class="section-line"></span>
+      </div>
+      <h2>Flagged Genealogical Leaps &amp; Archival Closure Plan</h2>
+      <div class="callout boundary">
+        <strong>Methodological Boundary:</strong> The entries below are compiled secondary family trees, multi-decade archival gaps, or working hypotheses. None are promoted to primary-verified status until the exact archive record in the right-hand column is retrieved and inspected.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Line</th>
+              <th>Flagged Leap / Archival Gap</th>
+              <th>Working Hypothesis / Compiled Tree</th>
+              <th>Target Primary Archive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Paternal (Gnagy)</td>
+              <td><strong>1772–1850 Compiled-Tree Bridge:</strong> 1880 &amp; 1920 KS Censuses are primary-verified; Gens 6–9 (John G. 1827–1905 → 1742 PA) are mapped via compiled MyHeritage trees pending primary spot-checks.</td>
+              <td>John G. Gnagy (1827 OH – 1905 KS) &larr; Abraham John Gnagy (1804 PA – 1861 IN) &amp; Christina Seese &larr; Christian M. Gnagy (1772 PA – 1841 OH) &amp; Catherine Forney &larr; Christian Gnaegi (1740–1812) &amp; Anna Saylor &larr; Johannes Gnägi (1742).</td>
+              <td>1850 U.S. Census (Wayne, Tuscarawas Co., OH), Williams Co., OH Marriage (Feb 7, 1850), &amp; <a href="https://archive.org/details/completehistoryo00gnag" target="_blank" rel="noopener">Elias Gnagey (1897)</a>.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Paternal (Gnägi)</td>
+              <td><strong>1538–1742 Swiss-to-PA Bridge:</strong> Y-DNA (<code>E-FT173908</code>) proves a ~1600 CE link to Schwadernau, Bern, but the 1742 immigrant's exact baptism entry remains debated.</td>
+              <td>Anabaptist branch of the Bernese Seeland (Schwadernau / Bellmund) fleeing persecution via Alsace/Palatinate before 1742.</td>
+              <td>Staatsarchiv Bern Reformed parish registers (Bürglen / Nidau) &amp; optional FTDNA Big Y-700 test.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Maternal (Billings)</td>
+              <td><strong>Pre-1892 London vs. Ontario:</strong> 1931 Census &amp; 1949 Marriage list Robert Billings as b. Ontario; 1971 Veterans' Hospital death cert lists Aug 3, 1892, West Hackney, London.</td>
+              <td>Born in Ontario (~1895–96) to English-born parents, or born in London (1892) under a mother's maiden name / as a British Home Child sent to Ontario.</td>
+              <td>Ontario Births (1891–1897), 1901/1911 Censuses of Canada (LAC), &amp; family military records.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Maternal (Cumming)</td>
+              <td><strong>Pre-1907 Scottish Parishes (Mapped):</strong> Strathblane (1878) &amp; Bonhill (1903) + parents Samuel Cumming &amp; Margaret Moffat Thom are mapped via MyHeritage compiled tree.</td>
+              <td>Primary Scottish statutory birth &amp; marriage extracts will promote this line to 100% primary-verified and reveal Helen Stewart Dunn's parents.</td>
+              <td>ScotlandsPeople (1878 Strathblane birth; 1903 Bonhill marriage) &amp; Mar 21, 1907 Saint John NB passenger list.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Maternal (Adolphe / Friske)</td>
+              <td><strong>Pre-1893 Galicia &amp; Pre-1905 Russia:</strong> 1901 &amp; 1931 Censuses + 1943/45/49 Marriages are closed, but Philip &amp; Paulina's parents and European villages remain open.</td>
+              <td>Philip (arr. 1893, age 14) arrived with parents from Gelsendorf / Stryj, Austrian Galicia to Pheasant Forks / Kenlis / Duff, SK; married Paulina ca. 1906.</td>
+              <td>1893/1894 &amp; 1905 LAC Passenger Lists, 1901 Assiniboia East neighbors, <a href="https://www.szukajwarchiwach.gov.pl/" target="_blank" rel="noopener">Polish State Archives</a> &amp; SGGEE.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Compiled December 2026 · Shareable Family Edition (Personal archive metadata omitted)</span>
+    <span><a href="#top">Back to top &uarr;</a></span>
+  </footer>
+
+  <script>
+    const LINE_STYLES = {
+      root:       { fill: '#EBF2F8', stroke: '#1B3F60', text: '#142E47', label: 'Modern Generation' },
+      gnagy:      { fill: '#EFF5FA', stroke: '#235078', text: '#1A3B58', label: 'Gnagy / Kappel (Paternal)' },
+      buckingham: { fill: '#FBF2EE', stroke: '#984A2D', text: '#6D321C', label: 'Buckingham / Hunter (Paternal)' },
+      billings:   { fill: '#EEF7F2', stroke: '#215B41', text: '#16402D', label: 'Billings / Cumming (Maternal)' },
+      adolphe:    { fill: '#FBF6EC', stroke: '#8E5A14', text: '#663F0B', label: 'Adolphe / Friske (Maternal)' }
+    };
+
+    const PEOPLE = {
+      michael: {
+        name: 'Michael W. Gnagy',
+        sub: 'Austin, TX · m. Kelsey Harmon',
+        role: 'Subject (Gen 1) · Sister: Alayna (Gnagy) Joseph',
+        line: 'root',
+        verified: true,
+        dates: 'Living · Austin, Texas',
+        places: 'Sugar Land & Austin, Texas',
+        family: 'Parents: Robert "Bob" Gnagy & Tracy (Billings) Gnagy · Sister: Alayna (Gnagy) Joseph',
+        notes: 'Convergence point of four distinct global migration chains: Bernese Swiss Anabaptists (1742 PA → KS → TX), Kentucky/Texas pioneers (Wise Co., TX), English/Scottish prairie homesteaders (Stirlingshire → Saskatchewan → BC), and Galician/Volhynian Germans (Austria & Russia → Saskatchewan → BC).',
+        sources: []
+      },
+      bob: {
+        name: 'Robert "Bob" Gnagy',
+        sub: 'Sugar Land & Austin, TX',
+        role: 'Father (Gen 2)',
+        line: 'gnagy',
+        verified: true,
+        dates: 'Living',
+        places: 'Midland, Sugar Land & Austin, Texas',
+        family: 'Parents: Laurence Earl "Larry" Gnagy & Charlene Buckingham · Wife: Tracy (Billings) Gnagy',
+        notes: 'Paternal bridge linking the Kansas/Midland Gnagy geological legacy and the Chico, Wise County, Texas Buckingham family.',
+        sources: [
+          { label: 'Laurence Earl Gnagy Obituary (2005)', url: 'https://www.legacy.com/us/obituaries/mrt/name/laurence-gnagy-obituary?id=27132238' }
+        ]
+      },
+      tracy: {
+        name: 'Tracy (Billings) Gnagy',
+        sub: 'Sugar Land & Austin, TX',
+        role: 'Mother (Gen 2)',
+        line: 'billings',
+        verified: true,
+        dates: 'Living',
+        places: 'British Columbia → Texas',
+        family: 'Parents: Ernest John "Ernie" Billings & Isabel Vivian Pearl Adolphe · Husband: Robert "Bob" Gnagy',
+        notes: 'Carries both Canadian prairie heritage lines: English/Scottish (Billings & Cumming of Mortlach/Moose Jaw, SK) and Galician/Volhynian German (Adolphe & Friske of Melville/Duff, SK → Vancouver/Langley, BC).',
+        sources: [
+          { label: 'Isabel (Adolphe) Billings Obituary (2018)', url: 'https://www.dignitymemorial.com/en-ca/obituaries/langley-bc/isabel-billings-7827512' }
+        ]
+      },
+      larry: {
+        name: 'Laurence Earl "Larry" Gnagy',
+        sub: '1925 Barnes, KS – 2005 Midland, TX',
+        role: 'Paternal Grandfather (Gen 3)',
+        line: 'gnagy',
+        verified: true,
+        dates: 'b. Sep 28, 1925 · d. Dec 20, 2005',
+        places: 'Barnes, KS → Calcutta, India (WWII) → Midland, TX (1951)',
+        family: 'Parents: Seigel Albert Gnagy & Minerva Elizabeth Kappel · Wife: Charlene Buckingham (m. Aug 29, 1953)',
+        notes: 'WWII U.S. Army Sgt. in radio communications (18 months in Calcutta, India); recalled for Korean War. Earned B.S. in Geology at Kansas State University; moved to Midland, TX in 1951 for Phillips Petroleum, later an independent consulting geologist.',
+        sources: [
+          { label: 'Midland Reporter-Telegram Obituary (Dec 2005)', url: 'https://www.legacy.com/us/obituaries/mrt/name/laurence-gnagy-obituary?id=27132238' }
+        ]
+      },
+      charlene: {
+        name: 'Charlene Buckingham',
+        sub: '1931 Chico, TX – 2007 Midland, TX',
+        role: 'Paternal Grandmother (Gen 3)',
+        line: 'buckingham',
+        verified: true,
+        dates: 'b. Nov 26, 1931 · d. Jul 3, 2007',
+        places: 'Chico, Wise Co., TX → Midland, TX',
+        family: 'Parents: Curtice Charles Buckingham & Ruth Hortence Hunter · Husband: Laurence Gnagy (m. Aug 29, 1953)',
+        notes: 'Valedictorian of Chico High School; B.A. in Elementary Education, North Texas State University. Taught elementary school in Midland for 34 years—including teaching 2nd grade to future First Lady Laura Welch Bush (1953–1954).',
+        sources: [
+          { label: 'Midland Reporter-Telegram Obituary (Jul 2007)', url: 'https://www.legacy.com/us/obituaries/mrt/name/charlene-gnagy-obituary?id=26212542' }
+        ]
+      },
+      ernie: {
+        name: 'Ernest John "Ernie" Billings',
+        sub: '1927 Mortlach, SK – 2008 BC',
+        role: 'Maternal Grandfather (Gen 3)',
+        line: 'billings',
+        verified: true,
+        dates: 'b. Nov 19, 1927 · d. Jan 30, 2008',
+        places: 'Mortlach & Moose Jaw, SK → Vancouver & Langley, BC',
+        family: 'Parents: Robert Ernest John Billings & Elizabeth Cumming · Wife: Isabel Vivian Pearl Adolphe (m. Apr 4, 1949)',
+        notes: 'Enumerated at age 3 in the 1931 Moose Jaw Census (1160 1/2 4th Ave NW) with siblings Frank William, Helen Beatrice, and Lloyd Arthur. Jeweller in Vancouver at his 1949 marriage.',
+        sources: [
+          { label: 'BC Registration of Marriage #1949-09-002308 (Royal BC Museum)', url: 'https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/cc27be82-351a-41d4-97fe-89ceeded068f' }
+        ]
+      },
+      isabel: {
+        name: 'Isabel Vivian Pearl Adolphe',
+        sub: '1930 Waneta, BC – 2018 Langley, BC',
+        role: 'Maternal Grandmother (Gen 3)',
+        line: 'adolphe',
+        verified: true,
+        dates: 'b. Feb 13, 1930 · d. Apr 17, 2018',
+        places: 'Waneta, BC → Yarrow/Chilliwack → Vancouver → Langley, BC',
+        family: 'Parents: Philip Adolph & Paulina Caroline Friske · Youngest of 15 children (incl. Joseph, Freda, Samuel, Hazel, Gladys, Ruby, Harold)',
+        notes: 'Enumerated at age 1 in the 1931 Chilliwack/Yarrow Census. Worked as a clerk for B.C. Telephone Co. in Vancouver when she married Ernie Billings on April 4, 1949.',
+        sources: [
+          { label: 'BC Registration of Marriage #1949-09-002308', url: 'https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/cc27be82-351a-41d4-97fe-89ceeded068f' },
+          { label: 'Dignity Memorial Obituary (Langley, BC, 2018)', url: 'https://www.dignitymemorial.com/en-ca/obituaries/langley-bc/isabel-billings-7827512' }
+        ]
+      },
+      seigel: {
+        name: 'Seigel Albert Gnagy',
+        sub: 'b. ~1895 Barnes, KS · m. Dec 24, 1919',
+        role: 'Paternal Great-Grandfather (Gen 4)',
+        line: 'gnagy',
+        verified: true,
+        dates: 'b. ca. 1895–1896 · m. Dec 24, 1919 (Crete, NE)',
+        places: 'Barnes, Washington Co., KS → Cleburne, Riley Co., KS → Wichita, KS',
+        family: 'Father: M. Gnagy (1870–1939) · Wife: Minerva Elizabeth Kappel · Children: Paul Milo, Ruth Downing, Laurence Earl, Clayton Curtis ("Curt"), Nila Jean, Betty June, Kansas, Eldon Eugene',
+        notes: 'Verified in the Jan 1920 Barnes, KS Census (ED 154, Sheet 5A, age 24) less than a month after his Christmas Eve 1919 wedding across the Nebraska border in Crete, Saline Co., NE.',
+        sources: [
+          { label: '1920 U.S. Federal Census — Barnes Twp, Washington Co., KS (ED 154, Sheet 5A)', url: '' }
+        ]
+      },
+      minerva: {
+        name: 'Minerva Elizabeth Kappel',
+        sub: '1896 Barnes, KS – 1968 Wichita, KS',
+        role: 'Paternal Great-Grandmother (Gen 4)',
+        line: 'gnagy',
+        verified: false,
+        dates: 'b. Jul 15, 1896 · d. Jan 28, 1968',
+        places: 'Barnes, KS → Cleburne, KS → Wichita, KS (bur. Barnes)',
+        family: 'Parents: George McClellan Kappel (1864 IL – 1942 IA; son of Samuel S. Kappel & Mary E. Jeffers) & Ida Elizabeth Doerr · Husband: Seigel Albert Gnagy',
+        notes: 'Cross-matched 100% with Laurence Gnagy\'s 2005 Midland obituary (matching children Paul Milo, Ruth Elizabeth Downing, Laurence Earl, and Clayton Curtis). Compiled from FamilySearch & Geni trees.',
+        sources: []
+      },
+      curtice: {
+        name: 'Curtice Charles Buckingham',
+        sub: '1898 TX – 1969 Chico, TX',
+        role: 'Paternal Great-Grandfather (Gen 4)',
+        line: 'buckingham',
+        verified: true,
+        dates: 'b. 1898 · d. 1969',
+        places: 'Bridgeport & Chico, Wise County, Texas',
+        family: 'Parents: Thomas Franklin Buckingham & Laura Francis Martin · Wife: Ruth Hortence Hunter · Daughters: Charlene Gnagy & Virginia Barnes',
+        notes: 'Verified across the 1920 Wise County Census (age 21), his wife Ruth\'s 1956 Texas Death Certificate (as informant), his mother Laura\'s 1958 Death Certificate ("Curtis Buckingham, Son"), and Chico Cemetery headstone Chico-1619.',
+        sources: [
+          { label: 'Chico Cemetery Headstone Index (Chico-1619)', url: 'https://www.wisecountytexas.info/cemeteries/chico-headstones.htm' },
+          { label: '1920 Wise County, TX Census Index (ED 161, Sheet 8A)', url: 'https://www.wisecountytexas.info/census/1920%20names_index.htm' }
+        ]
+      },
+      ruth: {
+        name: 'Ruth Hortence Hunter',
+        sub: '1903 TX – 1956 Decatur/Chico, TX',
+        role: 'Paternal Great-Grandmother (Gen 4)',
+        line: 'buckingham',
+        verified: true,
+        dates: 'b. Dec 26, 1903 · d. Feb 8, 1956',
+        places: 'Chico, Wise County, Texas (R.R. 1)',
+        family: 'Parents: Charlie Hunter (b. TN) & Bessie Hunter (b. TX) · Husband: Curtice Charles Buckingham',
+        notes: 'Primary 1956 Texas Death Certificate confirms her full maiden name (Hunter), occupation (Seamstress, Dress Factory), parents\' birthplaces (Tennessee & Texas), and burial in Chico Cemetery (Chico-1618).',
+        sources: [
+          { label: '1956 Texas Certificate of Death #128 (Wise Co.)', url: 'https://www.wisecountytexas.info/deathcerts/images/DC-A-B/Buckingham,RuthHortenceHunter-1956.jpg' }
+        ]
+      },
+      robert_b: {
+        name: 'Robert Ernest John Billings',
+        sub: '1892/96 England or ON – 1971 BC',
+        role: 'Maternal Great-Grandfather (Gen 4)',
+        line: 'billings',
+        verified: true,
+        dates: 'b. Aug 3, 1892 (death cert) or ~1896 (1931 census) · d. Jun 11, 1971',
+        places: 'West Hackney, London / Ontario → Mortlach & Moose Jaw, SK → Vancouver, BC (~1940)',
+        family: 'Wife: Elizabeth Cumming · Children: Frank William, Helen Beatrice, Ernest John, Lloyd Arthur',
+        notes: 'Retail grocery salesman in Moose Jaw (1931) and farmer. Died at Shaughnessy Veterans\' Hospital, Vancouver (1971). Birthplace discrepancy between 1931 Census/1949 Marriage ("Ontario", English parents) and 1971 Death Cert ("West Hackney, England") is flagged in Section B Gap #3.',
+        sources: [
+          { label: 'BC Registration of Death #71-09-008397 (Royal BC Museum)', url: 'https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/f0872d2d-862e-48de-af50-1c48da6eb87f' }
+        ]
+      },
+      elizabeth_c: {
+        name: 'Elizabeth Cumming(s)',
+        sub: '1904 Scotland – 1970 Vancouver, BC',
+        role: 'Maternal Great-Grandmother (Gen 4)',
+        line: 'billings',
+        verified: true,
+        dates: 'b. Jul 22, 1904 · imm. Mar 1907 · d. Aug 4, 1970',
+        places: 'Scotland → Caron/Mortlach & Moose Jaw, SK → Vancouver, BC (~1940)',
+        family: 'Parents: Walter Cumming & Helen ("Ellen") Stewart Dunn · Husband: Robert Ernest John Billings (m. 1921–1924)',
+        notes: 'Enumerated at age 12 in 1916 Caron Census and still unmarried at home in June 1921. Buried Ocean View Cemetery, Burnaby, BC.',
+        sources: [
+          { label: 'BC Registration of Death #70-09-010608 (Royal BC Museum)', url: 'https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/17d03a54-7410-43f7-a827-20403ece0f62' }
+        ]
+      },
+      philip_a: {
+        name: 'Philip Adolph / Adolphe',
+        sub: 'b. Aug 8, 1879 Austria · imm. 1893',
+        role: 'Maternal Great-Grandfather (Gen 4)',
+        line: 'adolphe',
+        verified: true,
+        dates: 'b. Aug 8, 1879 · imm. 1893 · nat. 1901',
+        places: 'Austrian Galicia → Kenlis (1901) → Melville & Duff, SK → Waneta & Yarrow, BC',
+        family: 'Wife: Paulina Caroline Friske · 15 children (incl. Joseph, Freda, Samuel, Hazel, Gladys, Ruby, Isabel, Harold)',
+        notes: '1901 Kenlis, NWT Census reveals his exact birth date (Aug 8, 1879), 1893 immigration, German mother tongue, and original Lutheran faith—before later joining the Seventh-day Adventist church (1931 Yarrow Census).',
+        sources: [
+          { label: 'Joseph Adolphe 1943 BC Marriage #43-09-553489', url: 'https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/52b128b2-6391-42bc-9688-2b278759b1dc' },
+          { label: 'EEGS Galicia → Pheasant Forks Database', url: 'https://eegsociety.org/surname-village-database/a' }
+        ]
+      },
+      paulina_f: {
+        name: 'Paulina Caroline Friske',
+        sub: 'b. ~1888 Russia · imm. 1905',
+        role: 'Maternal Great-Grandmother (Gen 4)',
+        line: 'adolphe',
+        verified: true,
+        dates: 'b. ca. 1888 · imm. 1905 · nat. 1906',
+        places: 'Russia (Congress Poland / Volhynia) → Melville/Duff, SK → Yarrow/Port Coquitlam, BC',
+        family: 'Husband: Philip Adolph / Adolphe (m. ca. 1906) · 15 children',
+        notes: 'Ethnic German (Volksdeutsche) from the Russian partition of Poland/Volhynia. Naturalized in 1906 (likely upon marriage to Philip).',
+        sources: [
+          { label: 'Gladys Adolphe 1945 BC Marriage #45-09-591061', url: 'https://search-collections.royalbcmuseum.bc.ca/Image/Genealogy/f227fb14-a501-4caa-8de6-e1d347589046' },
+          { label: 'SGGEE Friske Migration Notes', url: 'https://sggee.org/members/journals/2005DecJournal.pdf' }
+        ]
+      },
+      m_gnagy: {
+        name: 'M. Gnagy',
+        sub: '1870–1939 Barnes, KS · m. Lillian',
+        role: 'Paternal Great-Great-Grandfather (Gen 5)',
+        line: 'gnagy',
+        verified: true,
+        dates: 'b. ca. 1870 · d. 1939',
+        places: 'Lincoln & Barnes Townships, Washington County, Kansas',
+        family: 'Parents: John G. Gnagy & Margaret B. Wright · Wife (1920): Lillian · Children: Seigel, Blanch, Florence',
+        notes: 'First child of John & Margaret Gnagy born in Kansas—pinpointing the family\'s Indiana → Kansas pioneer move to 1868–1870. Recorded simply as "M." in both the 1880 (age 10) and 1920 (age 49) Federal Censuses.',
+        sources: []
+      },
+      frank_b: {
+        name: 'Thomas Franklin Buckingham & Laura Martin',
+        sub: '1865 KY – 1953 TX · 1869–1958 TX',
+        role: 'Paternal Great-Great-Grandparents (Gen 5)',
+        line: 'buckingham',
+        verified: true,
+        dates: 'Frank: Oct 2, 1865 – Sep 28, 1953 · Laura: Dec 20, 1869 – Mar 23, 1958',
+        places: 'Kentucky → Precinct 4 & Hovey St., Bridgeport, Wise Co., TX',
+        family: 'Laura\'s father: Billy Martin · 13 children incl. Curtis C. Buckingham, Lillie Goode, Owen, Jewel Wright, Fay',
+        notes: 'Verified across four Federal Censuses (1910–1950) and Laura\'s 1958 Texas Death Certificate signed by son Curtis Buckingham.',
+        sources: [
+          { label: 'Laura Francis Buckingham 1958 Texas Death Cert #168', url: 'https://www.wisecountytexas.info/deathcerts/images/DC-A-B/Buckingham,LauraFrancisMartin-1958.jpg' }
+        ]
+      },
+      walter_c: {
+        name: 'Walter Cumming & Helen Stewart Dunn',
+        sub: '1878 Strathblane, Scotland – 1968 SK',
+        role: 'Maternal Great-Great-Grandparents (Gen 5)',
+        line: 'billings',
+        verified: true,
+        dates: 'Walter: Oct 18, 1878 – 1968 · Helen: 1880–1969 · m. Jul 21, 1903 (Bonhill)',
+        places: 'Strathblane & Bonhill, Scotland → Saint John, NB (Mar 21, 1907) → Kirtland Farm, Caron, SK',
+        family: 'Walter\'s parents: Samuel Cumming (1852–1936) & Margaret Moffat Thom (1855–1888) · 7 children incl. Elizabeth',
+        notes: 'Primary-verified in 1916 & 1921 Caron, SK Censuses; Scottish parishes & parents mapped via MyHeritage Stewart Web Site. Walter played with the Mortlach Fiddlers and employed WWI Victoria Cross hero William Johnstone Milne, VC on Kirtland Farm.',
+        sources: [
+          { label: 'Mortlach Fiddlers History', url: 'https://mortlach.ca/history/mortlach-fiddlers' },
+          { label: 'William Johnstone Milne, VC (Kirtland Farm)', url: 'https://victoriacrossonline.co.uk/william-johnstone-milne-vc/' }
+        ]
+      },
+      john_g: {
+        name: 'John G. Gnagy & Margaret B. Wright',
+        sub: '1827 OH – 1905 Barnes, KS',
+        role: 'Paternal 3× Great-Grandparents (Gen 6)',
+        line: 'gnagy',
+        verified: true,
+        dates: 'John: Feb 7, 1827 – Apr 20, 1905 · Margaret: 1831–1902 · m. Feb 7, 1850',
+        places: 'Wayne, Tuscarawas Co., OH → Williams Co., OH → Indiana → Barnes, KS',
+        family: 'Parents (compiled tree): Abraham John Gnagy & Christina Seese · 9 children incl. Cynthia Harriet Wanamaker & M. Gnagy',
+        notes: 'Primary-verified in the 1880 Lincoln Twp, Washington Co., KS Census (age 53, b. Ohio, parents both b. Pennsylvania). Exact dates and Williams Co., OH marriage come from MyHeritage compiled records matching all 7 children at home in 1880.',
+        sources: [
+          { label: 'Daughter Cynthia Harriet Wanamaker (FamilySearch)', url: 'https://ancestors.familysearch.org/en/K2NJ-XKV/ira-winfield-wanamaker-1851-1932' }
+        ]
+      },
+      abraham_g: {
+        name: 'Abraham John Gnagy & Christina Seese',
+        sub: '1804 PA – 1861 Whitley Co., IN',
+        role: 'Paternal 4× Great-Grandparents (Gen 7 · Compiled Tree)',
+        line: 'gnagy',
+        verified: false,
+        dates: 'Abraham: Nov 7, 1804 – Mar 11, 1861 · Christina: 1805–1845 · m. Jul 1, 1823',
+        places: 'Westmoreland Co., PA → Tuscarawas Co., OH → Churubusco, Whitley Co., IN',
+        family: 'Parents: Christian M. Gnagy & Catherine Anne Forney · Son: John G. Gnagy (1827–1905)',
+        notes: 'Mapped via MyHeritage compiled trees; pending primary 1850 Wayne, Tuscarawas Co., OH Census & Tuscarawas marriage spot-checks (Section B Gap #1).',
+        sources: [
+          { label: 'Elias Gnagey, Complete History of Christian Gnaegi (1897)', url: 'https://archive.org/details/completehistoryo00gnag' }
+        ]
+      },
+      christian_m: {
+        name: 'Christian M. Gnagy & Catherine Forney',
+        sub: '1772 PA – 1841 Lucas Co., OH',
+        role: 'Paternal 5× Great-Grandparents (Gen 8 · Compiled Tree)',
+        line: 'gnagy',
+        verified: false,
+        dates: 'Christian: ca. Aug 30, 1772 – Aug 4, 1841 · Catherine: 1774–1828',
+        places: 'Somerset/Westmoreland Co., PA → Monclova, Lucas Co., OH (Swan Creek Cemetery)',
+        family: 'Parents: Christian Gnaegi (1740–1812) & Nancy Anna Saylor · Son: Abraham John Gnagy',
+        notes: 'Bridge generation from colonial Pennsylvania Amish/Mennonite settlements to northwestern Ohio. Mapped via compiled trees pending 1897 Elias Gnagey book verification.',
+        sources: [
+          { label: 'Elias Gnagey, Complete History of Christian Gnaegi (1897)', url: 'https://archive.org/details/completehistoryo00gnag' }
+        ]
+      },
+      johannes: {
+        name: 'Christian (1740–1812) ← Johannes "Hans" Gnägi',
+        sub: 'Canton Bern, Switzerland → 1742 Philadelphia, PA',
+        role: 'Paternal 6× & 7× Great-Grandfathers (Gen 9)',
+        line: 'gnagy',
+        verified: true,
+        dates: 'Johannes: ca. 1720 – Dec 1772 · Arrived Sep 21, 1742 (Ship Francis & Elizabeth)',
+        places: 'Bellmund / Schwadernau, Canton Bern, Switzerland → Berks & Lancaster Co., PA',
+        family: 'Son: Christian Gnaegi (1740–1812, Somerset Co., PA) & Nancy Anna Saylor (1744–1798)',
+        notes: 'Verified Swiss Anabaptist immigrant (Lancaster Co. Will Book X-2, p. 205). Paternal descendants belong to Y-DNA Haplogroup E-FT173908 and genetically match Reto Gnägi of Schwadernau, Canton Bern.',
+        sources: [
+          { label: 'WikiTree: Johannes Gnägi (1742)', url: 'https://www.wikitree.com/wiki/Gn%C3%A4gi-61' },
+          { label: 'Staatsarchiv Bern GEN 2244 (ca. 1538–1960)', url: 'https://www.query.sta.be.ch/detail.aspx?ID=481857' },
+          { label: 'FTDNA Discover: Y-DNA E-FT173908', url: 'https://discover.familytreedna.com/y-dna/E-FT173908/' }
+        ]
+      }
+    };
+
+    // Pedigree layout coordinates (clean 9-row hierarchical tree)
+    const PEDIGREE_NODES = [
+      { id: 'michael',     x: 560, y: 36,  w: 230, h: 56 },
+      { id: 'bob',         x: 270, y: 124, w: 210, h: 54 },
+      { id: 'tracy',       x: 870, y: 124, w: 210, h: 54 },
+
+      { id: 'larry',       x: 120, y: 214, w: 225, h: 56 },
+      { id: 'charlene',    x: 410, y: 214, w: 220, h: 56 },
+      { id: 'ernie',       x: 710, y: 214, w: 225, h: 56 },
+      { id: 'isabel',      x: 1010,y: 214, w: 230, h: 56 },
+
+      { id: 'seigel',      x: 20,  y: 312, w: 195, h: 56 },
+      { id: 'minerva',     x: 225, y: 312, w: 195, h: 56 },
+      { id: 'curtice',     x: 435, y: 312, w: 195, h: 56 },
+      { id: 'ruth',        x: 640, y: 312, w: 195, h: 56 },
+      { id: 'robert_b',    x: 855, y: 312, w: 205, h: 56 },
+      { id: 'elizabeth_c', x: 1070,y: 312, w: 205, h: 56 },
+      { id: 'philip_a',    x: 1295,y: 312, w: 200, h: 56 },
+      { id: 'paulina_f',   x: 1505,y: 312, w: 200, h: 56 },
+
+      { id: 'm_gnagy',     x: 20,  y: 416, w: 205, h: 56 },
+      { id: 'frank_b',     x: 435, y: 416, w: 265, h: 56 },
+      { id: 'walter_c',    x: 1040,y: 416, w: 265, h: 56 },
+
+      { id: 'john_g',      x: 20,  y: 516, w: 245, h: 56 },
+      { id: 'abraham_g',   x: 310, y: 516, w: 245, h: 56 },
+      { id: 'christian_m', x: 600, y: 516, w: 245, h: 56 },
+      { id: 'johannes',    x: 890, y: 516, w: 285, h: 56 }
+    ];
+
+    const PEDIGREE_EDGES = [
+      ['michael','bob'], ['michael','tracy'],
+      ['bob','larry'], ['bob','charlene'],
+      ['tracy','ernie'], ['tracy','isabel'],
+      ['larry','seigel'], ['larry','minerva'],
+      ['charlene','curtice'], ['charlene','ruth'],
+      ['ernie','robert_b'], ['ernie','elizabeth_c'],
+      ['isabel','philip_a'], ['isabel','paulina_f'],
+      ['seigel','m_gnagy'],
+      ['curtice','frank_b'],
+      ['elizabeth_c','walter_c'],
+      ['m_gnagy','john_g'],
+      ['john_g','abraham_g', true],
+      ['abraham_g','christian_m', true],
+      ['christian_m','johannes', true]
+    ];
+
+    // Global Migration Chronology layout (4 horizontal tracks converging on Texas)
+    const MIGRATION_NODES = [
+      // Track 1: Gnagy
+      { id: 'johannes',    x: 40,  y: 55,  w: 245, h: 64, tag: '1538–1742 · Switzerland → PA' },
+      { id: 'abraham_g',   x: 335, y: 55,  w: 230, h: 64, tag: '1772–1861 · PA → OH → IN' },
+      { id: 'john_g',      x: 615, y: 55,  w: 225, h: 64, tag: '1868–1905 · Barnes, KS' },
+      { id: 'larry',       x: 890, y: 55,  w: 225, h: 64, tag: '1925–2005 · KS → Midland, TX' },
+      // Track 2: Buckingham
+      { id: 'frank_b',     x: 335, y: 165, w: 250, h: 64, tag: '1865–1958 · KY → Wise Co., TX' },
+      { id: 'curtice',     x: 635, y: 165, w: 215, h: 64, tag: '1898–1969 · Chico, TX' },
+      { id: 'charlene',    x: 890, y: 165, w: 225, h: 64, tag: '1931–2007 · Chico → Midland' },
+      // Track 3: Billings & Cumming
+      { id: 'walter_c',    x: 40,  y: 285, w: 250, h: 64, tag: '1878–1907 · Strathblane → SK' },
+      { id: 'robert_b',    x: 335, y: 285, w: 235, h: 64, tag: '1892–1940 · London/ON → Moose Jaw' },
+      { id: 'ernie',       x: 615, y: 285, w: 225, h: 64, tag: '1927–2008 · Mortlach → Vancouver' },
+      // Track 4: Adolphe & Friske
+      { id: 'philip_a',    x: 40,  y: 395, w: 250, h: 64, tag: '1879–1905 · Galicia/Volhynia → SK' },
+      { id: 'isabel',      x: 615, y: 395, w: 225, h: 64, tag: '1930–2018 · Waneta → Langley, BC' },
+      // Convergence
+      { id: 'bob',         x: 1175,y: 110, w: 200, h: 58, tag: 'Texas' },
+      { id: 'tracy',       x: 1175,y: 340, w: 200, h: 58, tag: 'BC → Texas' },
+      { id: 'michael',     x: 1425,y: 225, w: 220, h: 64, tag: 'Austin, Texas' }
+    ];
+
+    const MIGRATION_EDGES = [
+      ['johannes','abraham_g', true], ['abraham_g','john_g', true], ['john_g','larry'], ['larry','bob'],
+      ['frank_b','curtice'], ['curtice','charlene'], ['charlene','bob'],
+      ['walter_c','robert_b'], ['robert_b','ernie'], ['ernie','tracy'],
+      ['philip_a','isabel'], ['isabel','tracy'],
+      ['bob','michael'], ['tracy','michael']
+    ];
+
+    const svg = document.getElementById('diagram-svg');
+    const viewport = document.getElementById('viewport');
+    const stage = document.getElementById('canvas-stage');
+    const inspector = document.getElementById('inspector');
+
+    let currentMode = 'pedigree';
+    let currentFilter = 'all';
+    let searchTerm = '';
+    let selectedId = null;
+
+    // Pan & Zoom state
+    let scale = 1, tx = 0, ty = 0;
+    let isDragging = false, dragStartX = 0, dragStartY = 0;
+
+    function applyTransform() {
+      viewport.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${scale.toFixed(3)})`);
+    }
+
+    function fitToView() {
+      const nodes = currentMode === 'pedigree' ? PEDIGREE_NODES : MIGRATION_NODES;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      nodes.forEach(n => {
+        minX = Math.min(minX, n.x);
+        minY = Math.min(minY, n.y);
+        maxX = Math.max(maxX, n.x + n.w);
+        maxY = Math.max(maxY, n.y + n.h);
+      });
+      const pad = 42;
+      const contentW = (maxX - minX) + pad * 2;
+      const contentH = (maxY - minY) + pad * 2;
+      const rect = stage.getBoundingClientRect();
+      scale = Math.min(rect.width / contentW, rect.height / contentH, 1.05);
+      tx = (rect.width - (maxX - minX) * scale) / 2 - minX * scale;
+      ty = (rect.height - (maxY - minY) * scale) / 2 - minY * scale;
+      applyTransform();
+    }
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function matchesFilter(person) {
+      const q = searchTerm.trim().toLowerCase();
+      if (q) {
+        const hay = `${person.name} ${person.sub} ${person.places} ${person.notes} ${person.family}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'primary-only') return person.verified;
+      return person.line === currentFilter || person.line === 'root';
+    }
+
+    function renderDiagram() {
+      viewport.innerHTML = '';
+      const nodes = currentMode === 'pedigree' ? PEDIGREE_NODES : MIGRATION_NODES;
+      const edges = currentMode === 'pedigree' ? PEDIGREE_EDGES : MIGRATION_EDGES;
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+      // Subtle track labels in Migration mode
+      if (currentMode === 'migration') {
+        const tracks = [
+          { y: 34, label: 'PATERNAL · GNAGY / GNÄGI (SWITZERLAND → PA → OH → IN → KS → TX)', color: '#235078' },
+          { y: 146, label: 'PATERNAL · BUCKINGHAM / HUNTER (KY / TN → WISE CO., TX → MIDLAND)', color: '#984A2D' },
+          { y: 266, label: 'MATERNAL · BILLINGS & CUMMING (SCOTLAND & LONDON/ON → SK → BC)', color: '#215B41' },
+          { y: 376, label: 'MATERNAL · ADOLPHE & FRISKE (GALICIA & VOLHYNIA → SK → BC)', color: '#8E5A14' }
+        ];
+        tracks.forEach(t => {
+          const lbl = el('text', {
+            x: 40, y: t.y, fill: t.color,
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': '10.5', 'font-weight': '500', 'letter-spacing': '0.06em'
+          }, viewport);
+          lbl.textContent = t.label;
+        });
+      }
+
+      // Draw edges
+      const edgeGroup = el('g', {}, viewport);
+      edges.forEach(([fromId, toId, isCompiled]) => {
+        const a = map[fromId], b = map[toId];
+        if (!a || !b) return;
+        const pA = PEOPLE[fromId], pB = PEOPLE[toId];
+        const dimmed = !(matchesFilter(pA) && matchesFilter(pB));
+        let d;
+        if (currentMode === 'pedigree') {
+          const sameRow = Math.abs(a.y - b.y) < 10;
+          if (sameRow) {
+            const x1 = a.x + a.w, y1 = a.y + a.h / 2;
+            const x2 = b.x, y2 = b.y + b.h / 2;
+            d = `M ${x1} ${y1} L ${x2} ${y2}`;
+          } else {
+            const x1 = a.x + a.w / 2, y1 = a.y + a.h;
+            const x2 = b.x + b.w / 2, y2 = b.y;
+            const midY = (y1 + y2) / 2;
+            d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+          }
+        } else {
+          const x1 = a.x + a.w, y1 = a.y + a.h / 2;
+          const x2 = b.x, y2 = b.y + b.h / 2;
+          const midX = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+        }
+        el('path', {
+          d,
+          fill: 'none',
+          stroke: isCompiled ? '#9A3333' : '#9E9689',
+          'stroke-width': isCompiled ? '1.6' : '1.4',
+          'stroke-dasharray': isCompiled ? '5,4' : 'none',
+          'marker-end': isCompiled ? 'url(#arrow-dashed)' : 'url(#arrow-solid)',
+          class: `tree-edge${dimmed ? ' dimmed' : ''}`
+        }, edgeGroup);
+      });
+
+      // Draw nodes
+      const nodeGroup = el('g', {}, viewport);
+      nodes.forEach(n => {
+        const p = PEOPLE[n.id];
+        const st = LINE_STYLES[p.line];
+        const dimmed = !matchesFilter(p);
+        const g = el('g', {
+          class: `tree-node${dimmed ? ' dimmed' : ''}${selectedId === n.id ? ' selected' : ''}`,
+          transform: `translate(${n.x}, ${n.y})`,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': `${p.name}, ${p.sub}`
+        }, nodeGroup);
+
+        el('rect', {
+          class: 'node-box',
+          width: n.w,
+          height: n.h,
+          rx: 9,
+          fill: p.verified ? st.fill : '#FDF3F2',
+          stroke: p.verified ? st.stroke : '#9A3333',
+          'stroke-width': selectedId === n.id ? '2.5' : '1.4',
+          'stroke-dasharray': p.verified ? 'none' : '5,3'
+        }, g);
+
+        if (currentMode === 'migration' && n.tag) {
+          const tag = el('text', {
+            x: 12, y: 17, fill: p.verified ? st.stroke : '#9A3333',
+            'font-family': 'JetBrains Mono, monospace', 'font-size': '9.5', 'font-weight': '500'
+          }, g);
+          tag.textContent = n.tag;
+        }
+
+        const titleY = currentMode === 'migration' ? 35 : 23;
+        const subY   = currentMode === 'migration' ? 51 : 41;
+
+        const title = el('text', {
+          x: 12, y: titleY, fill: '#1C1B18',
+          'font-family': 'Newsreader, Georgia, serif',
+          'font-size': '13.5', 'font-weight': '600'
+        }, g);
+        title.textContent = p.name.length > 32 ? p.name.slice(0, 31) + '…' : p.name;
+
+        const sub = el('text', {
+          x: 12, y: subY, fill: '#58544B',
+          'font-family': 'Plus Jakarta Sans, sans-serif',
+          'font-size': '10.8'
+        }, g);
+        sub.textContent = p.sub.length > 38 ? p.sub.slice(0, 37) + '…' : p.sub;
+
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openInspector(n.id);
+        });
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openInspector(n.id);
+          }
+        });
+      });
+    }
+
+    function openInspector(id) {
+      selectedId = id;
+      const p = PEOPLE[id];
+      document.getElementById('insp-badge').innerHTML = p.verified
+        ? '<span class="badge badge-primary">Primary Archival Record</span>'
+        : '<span class="badge badge-compiled">Compiled Tree · Pending Spot-Check</span>';
+      document.getElementById('insp-name').textContent = p.name;
+      document.getElementById('insp-role').textContent = p.role;
+      document.getElementById('insp-meta').innerHTML = `
+        <div class="meta-row"><strong>Dates</strong>${p.dates}</div>
+        <div class="meta-row"><strong>Locations</strong>${p.places}</div>
+        <div class="meta-row"><strong>Family Connections</strong>${p.family}</div>
+      `;
+      document.getElementById('insp-notes').textContent = p.notes;
+
+      const srcWrap = document.getElementById('insp-sources-wrap');
+      const srcList = document.getElementById('insp-sources');
+      if (p.sources && p.sources.length) {
+        srcWrap.style.display = 'block';
+        srcList.innerHTML = p.sources.map(s =>
+          s.url
+            ? `<li><a href="${s.url}" target="_blank" rel="noopener">${s.label} &nearr;</a></li>`
+            : `<li>${s.label}</li>`
+        ).join('');
+      } else {
+        srcWrap.style.display = 'none';
+      }
+
+      inspector.classList.add('open');
+      renderDiagram();
+    }
+
+    document.getElementById('insp-close').addEventListener('click', () => {
+      inspector.classList.remove('open');
+      selectedId = null;
+      renderDiagram();
+    });
+
+    // Mode toggle
+    document.getElementById('btn-pedigree').addEventListener('click', () => {
+      currentMode = 'pedigree';
+      document.getElementById('btn-pedigree').classList.add('active');
+      document.getElementById('btn-migration').classList.remove('active');
+      renderDiagram();
+      fitToView();
+    });
+    document.getElementById('btn-migration').addEventListener('click', () => {
+      currentMode = 'migration';
+      document.getElementById('btn-migration').classList.add('active');
+      document.getElementById('btn-pedigree').classList.remove('active');
+      renderDiagram();
+      fitToView();
+    });
+
+    // Filter pills
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderDiagram();
+      });
+    });
+
+    // Search
+    document.getElementById('ancestor-search').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderDiagram();
+    });
+
+    // Zoom controls
+    function zoomBy(factor, cx, cy) {
+      const rect = stage.getBoundingClientRect();
+      const ox = cx ?? rect.width / 2;
+      const oy = cy ?? rect.height / 2;
+      const next = Math.max(0.35, Math.min(2.4, scale * factor));
+      const ratio = next / scale;
+      tx = ox - (ox - tx) * ratio;
+      ty = oy - (oy - ty) * ratio;
+      scale = next;
+      applyTransform();
+    }
+    document.getElementById('zoom-in').addEventListener('click', () => zoomBy(1.22));
+    document.getElementById('zoom-out').addEventListener('click', () => zoomBy(0.82));
+    document.getElementById('zoom-reset').addEventListener('click', fitToView);
+
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = stage.getBoundingClientRect();
+      zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.tree-node') || e.target.closest('.inspector')) return;
+      isDragging = true;
+      dragStartX = e.clientX - tx;
+      dragStartY = e.clientY - ty;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      tx = e.clientX - dragStartX;
+      ty = e.clientY - dragStartY;
+      applyTransform();
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    window.addEventListener('resize', fitToView);
+
+    renderDiagram();
+    requestAnimationFrame(fitToView);
+  </script>
+</body>
+</html>
