@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
   <title>Gnagy, Billings, Cumming, Adolphe &amp; Friske — Global Family History</title>
   <meta name="description" content="Interactive global chronological genealogy report and 9-generation archival pedigree for the Gnagy, Buckingham, Billings, Cumming, Adolphe, and Friske family lines." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,15 +11,25 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #FAF8F4;
       --surface: #FFFFFF;
       --surface-warm: #F4EFE6;
+      --canvas-bg: #FCFBF8;
+      --topbar-bg: rgba(250, 248, 244, 0.94);
+      --switch-bg: #E9E2D6;
+      --hint-bg: rgba(255, 255, 255, 0.92);
+      --backdrop-bg: rgba(20, 19, 16, 0.42);
       --ink: #1C1B18;
       --ink-muted: #58544B;
       --ink-subtle: #7C766A;
       --border: #E5DFD3;
       --border-strong: #D2C9B8;
+      --link-hover: #153553;
+      --link-underline: rgba(35, 80, 120, 0.32);
 
+      --root-bg: #EBF2F8;
+      --root-stroke: #1B3F60;
       --pat-gnagy: #235078;
       --pat-gnagy-bg: #EFF5FA;
       --pat-buck: #984A2D;
@@ -29,14 +40,67 @@
       --mat-adol-bg: #FBF6EC;
       --compiled: #9A3333;
       --compiled-bg: #FDF3F2;
+      --compiled-border: #E3B8B5;
+      --compiled-text: #5E2323;
+      --badge-primary-bg: #E8F4ED;
+      --badge-primary-text: #195439;
+      --badge-primary-border: #B7DEC8;
+      --edge-stroke: #9E9689;
+      --arrow-fill: #7C766A;
+      --pill-active-text: #FFFFFF;
 
       --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
       --shadow-md: 0 8px 24px rgba(28, 27, 24, 0.08);
-      --shadow-lg: 0 18px 42px rgba(28, 27, 24, 0.14);
+      --shadow-lg: 0 18px 42px rgba(28, 27, 24, 0.16);
       --radius: 10px;
       --serif: 'Newsreader', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151412;
+        --surface: #1F1D1A;
+        --surface-warm: #272420;
+        --canvas-bg: #191815;
+        --topbar-bg: rgba(21, 20, 18, 0.94);
+        --switch-bg: #2E2B26;
+        --hint-bg: rgba(31, 29, 26, 0.92);
+        --backdrop-bg: rgba(0, 0, 0, 0.62);
+        --ink: #F2EFE9;
+        --ink-muted: #C7C1B5;
+        --ink-subtle: #9A9386;
+        --border: #33302A;
+        --border-strong: #464139;
+        --link-hover: #A9CFEF;
+        --link-underline: rgba(132, 181, 224, 0.4);
+
+        --root-bg: #1B2834;
+        --root-stroke: #7FB0D8;
+        --pat-gnagy: #7EB2DE;
+        --pat-gnagy-bg: #1A2632;
+        --pat-buck: #E09375;
+        --pat-buck-bg: #2E201B;
+        --mat-bill: #6FC29A;
+        --mat-bill-bg: #192922;
+        --mat-adol: #E0B26B;
+        --mat-adol-bg: #2B2418;
+        --compiled: #E58C8C;
+        --compiled-bg: #2F1D1D;
+        --compiled-border: #6E3A3A;
+        --compiled-text: #F2C4C4;
+        --badge-primary-bg: #192B22;
+        --badge-primary-text: #7ED4AA;
+        --badge-primary-border: #2D5A44;
+        --edge-stroke: #6E685D;
+        --arrow-fill: #8E877B;
+        --pill-active-text: #151412;
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+        --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.56);
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -49,17 +113,18 @@
       font-size: 15.5px;
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
       color: var(--pat-gnagy);
       text-decoration: underline;
-      text-decoration-color: rgba(35, 80, 120, 0.32);
+      text-decoration-color: var(--link-underline);
       text-underline-offset: 2px;
       transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
     a:hover {
-      color: #153553;
+      color: var(--link-hover);
       text-decoration-color: currentColor;
     }
 
@@ -68,8 +133,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 248, 244, 0.92);
+      background: var(--topbar-bg);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
@@ -80,7 +146,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      flex-wrap: wrap;
     }
     .brand {
       font-family: var(--serif);
@@ -89,6 +154,24 @@
       color: var(--ink);
       text-decoration: none;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
@@ -102,6 +185,7 @@
       color: var(--ink-muted);
       text-decoration: none;
       padding: 4px 0;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--ink); }
 
@@ -121,7 +205,7 @@
     }
     h1 {
       font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-size: clamp(1.75rem, 4vw, 3.1rem);
       font-weight: 500;
       line-height: 1.14;
       letter-spacing: -0.02em;
@@ -129,7 +213,7 @@
       max-width: 860px;
     }
     .hero-sub {
-      font-size: 16.5px;
+      font-size: 16px;
       color: var(--ink-muted);
       max-width: 760px;
       margin: 0 0 28px;
@@ -150,7 +234,7 @@
     }
     .stat-num {
       font-family: var(--serif);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       line-height: 1.15;
       color: var(--ink);
@@ -159,6 +243,7 @@
       font-size: 12.5px;
       color: var(--ink-subtle);
       margin-top: 4px;
+      line-height: 1.4;
     }
 
     /* Interactive Diagram Section */
@@ -187,7 +272,7 @@
     }
     .mode-switch {
       display: inline-flex;
-      background: #E9E2D6;
+      background: var(--switch-bg);
       border-radius: 8px;
       padding: 3px;
       gap: 2px;
@@ -199,10 +284,11 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--ink-muted);
-      padding: 6px 13px;
+      padding: 7px 13px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .mode-btn.active {
       background: var(--surface);
@@ -218,18 +304,18 @@
     }
     .search-input {
       font-family: var(--sans);
-      font-size: 13px;
+      font-size: 13.5px;
       padding: 7px 11px;
       border: 1px solid var(--border-strong);
       border-radius: 7px;
       background: var(--surface);
       color: var(--ink);
-      width: 195px;
+      width: 210px;
       outline: none;
     }
     .search-input:focus {
       border-color: var(--pat-gnagy);
-      box-shadow: 0 0 0 2px rgba(35, 80, 120, 0.14);
+      box-shadow: 0 0 0 2px rgba(35, 80, 120, 0.2);
     }
     .zoom-group {
       display: inline-flex;
@@ -238,6 +324,7 @@
       overflow: hidden;
       background: var(--surface);
     }
+    .zoom-group[hidden] { display: none; }
     .zoom-btn {
       border: none;
       background: transparent;
@@ -245,7 +332,7 @@
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 7px 11px;
       cursor: pointer;
       border-right: 1px solid var(--border);
     }
@@ -275,18 +362,20 @@
       font-family: var(--sans);
       font-size: 12.5px;
       font-weight: 500;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink-muted);
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .filter-pill:hover { border-color: var(--ink-muted); color: var(--ink); }
     .filter-pill.active {
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--pill-active-text);
       border-color: var(--ink);
     }
     .dot {
@@ -294,6 +383,7 @@
       height: 8px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
     .legend-inline {
       display: flex;
@@ -317,15 +407,139 @@
     .swatch-primary { border: 1.5px solid var(--pat-gnagy); background: var(--pat-gnagy-bg); }
     .swatch-compiled { border: 1.5px dashed var(--compiled); background: var(--compiled-bg); }
 
+    /* Mobile-Native Tree Cards View */
+    .cards-view {
+      background: var(--canvas-bg);
+      padding: 16px 18px 24px;
+    }
+    .cards-view[hidden] { display: none; }
+    .cards-summary {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 12px;
+    }
+    .gen-group {
+      margin-bottom: 20px;
+    }
+    .gen-group:last-child { margin-bottom: 0; }
+    .gen-heading {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-subtle);
+      margin: 0 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .person-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .person-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--card-accent, var(--pat-gnagy));
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 60px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .person-card:hover { background: var(--surface-warm); }
+    .person-card:active { transform: scale(0.99); }
+    .person-card.compiled {
+      border-style: dashed;
+      border-left-style: solid;
+      border-left-color: var(--compiled);
+      background: var(--compiled-bg);
+    }
+    .person-card.selected {
+      outline: 2px solid var(--card-accent, var(--pat-gnagy));
+      outline-offset: -1px;
+    }
+    .person-card-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .person-card-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .person-card-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .person-card-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .card-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card-pill.primary {
+      background: var(--badge-primary-bg);
+      color: var(--badge-primary-text);
+      border: 1px solid var(--badge-primary-border);
+    }
+    .card-pill.compiled {
+      background: var(--compiled-bg);
+      color: var(--compiled);
+      border: 1px dashed var(--compiled-border);
+    }
+    .card-chevron {
+      color: var(--ink-subtle);
+      font-size: 18px;
+      line-height: 1;
+    }
+    .cards-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-subtle);
+      font-size: 14px;
+    }
+
     /* SVG Canvas Stage */
     .canvas-stage {
       position: relative;
       height: 620px;
-      background: #FCFBF8;
+      background: var(--canvas-bg);
       overflow: hidden;
       cursor: grab;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
+    .canvas-stage[hidden] { display: none; }
     .canvas-stage:active { cursor: grabbing; }
     .canvas-stage svg {
       width: 100%;
@@ -335,13 +549,16 @@
     .canvas-hint {
       position: absolute;
       bottom: 12px;
-      left: 16px;
+      left: 14px;
+      right: 14px;
+      width: fit-content;
+      max-width: calc(100% - 28px);
       font-size: 12px;
       color: var(--ink-subtle);
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--hint-bg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       pointer-events: none;
     }
 
@@ -354,34 +571,56 @@
       transition: filter 0.15s ease, stroke-width 0.15s ease;
     }
     .tree-node:hover rect.node-box {
-      filter: drop-shadow(0 4px 10px rgba(28, 27, 24, 0.14));
+      filter: drop-shadow(0 4px 10px rgba(28, 27, 24, 0.18));
       stroke-width: 2.2px;
     }
     .tree-node.selected rect.node-box {
-      filter: drop-shadow(0 6px 14px rgba(28, 27, 24, 0.18));
+      filter: drop-shadow(0 6px 14px rgba(28, 27, 24, 0.24));
       stroke-width: 2.6px;
     }
     .tree-node.dimmed { opacity: 0.22; }
     .tree-edge { transition: opacity 0.2s ease; }
     .tree-edge.dimmed { opacity: 0.12; }
 
-    /* Slide-over Ancestor Inspector Drawer */
+    /* Inspector Backdrop & Fixed Drawer / Mobile Bottom Sheet */
+    .inspector-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 55;
+    }
+    .inspector-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .inspector {
-      position: absolute;
+      position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(410px, 92vw);
+      width: min(430px, 92vw);
       background: var(--surface);
       border-left: 1px solid var(--border-strong);
       box-shadow: var(--shadow-lg);
-      transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 25;
+      transform: translateX(102%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
       display: flex;
       flex-direction: column;
     }
     .inspector.open { transform: translateX(0); }
+    .sheet-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 9px auto 2px;
+      flex-shrink: 0;
+    }
     .inspector-header {
       padding: 18px 20px 14px;
       border-bottom: 1px solid var(--border);
@@ -395,18 +634,23 @@
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      font-size: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .inspector-close:hover { background: var(--bg); }
     .inspector-body {
-      padding: 18px 20px 24px;
+      padding: 18px 20px calc(26px + env(safe-area-inset-bottom));
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       flex: 1;
     }
     .badge {
@@ -421,14 +665,14 @@
       margin-bottom: 8px;
     }
     .badge-primary {
-      background: #E8F4ED;
-      color: #195439;
-      border: 1px solid #B7DEC8;
+      background: var(--badge-primary-bg);
+      color: var(--badge-primary-text);
+      border: 1px solid var(--badge-primary-border);
     }
     .badge-compiled {
       background: var(--compiled-bg);
       color: var(--compiled);
-      border: 1px dashed #D68A8A;
+      border: 1px dashed var(--compiled-border);
     }
     .inspector-name {
       font-family: var(--serif);
@@ -474,6 +718,7 @@
       font-size: 14px;
       color: var(--ink-muted);
       margin: 0;
+      line-height: 1.62;
     }
     .source-list {
       list-style: none;
@@ -484,11 +729,12 @@
       gap: 7px;
     }
     .source-list li {
-      font-size: 13px;
-      padding: 8px 10px;
+      font-size: 13.5px;
+      padding: 10px 12px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 7px;
+      overflow-wrap: anywhere;
     }
 
     /* Main Editorial Narrative Report */
@@ -511,10 +757,13 @@
       padding: 4px 10px;
       border-radius: 5px;
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--pill-active-text);
       white-space: nowrap;
     }
-    .section-tag.warn { background: var(--compiled); }
+    .section-tag.warn {
+      background: var(--compiled);
+      color: #FFFFFF;
+    }
     .section-line {
       height: 1px;
       background: var(--border-strong);
@@ -522,7 +771,7 @@
     }
     h2 {
       font-family: var(--serif);
-      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
       font-weight: 500;
       line-height: 1.22;
       margin: 0 0 12px;
@@ -530,7 +779,7 @@
     }
     h3 {
       font-family: var(--serif);
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 600;
       margin: 34px 0 12px;
       padding-bottom: 8px;
@@ -541,7 +790,7 @@
     }
     h4 {
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -559,8 +808,8 @@
     }
     .callout.boundary {
       background: var(--compiled-bg);
-      border-color: #E3B8B5;
-      color: #5E2323;
+      border-color: var(--compiled-border);
+      color: var(--compiled-text);
     }
 
     .lineage-card {
@@ -577,10 +826,11 @@
     }
     .record-list > li {
       margin-bottom: 14px;
+      overflow-wrap: anywhere;
     }
     .record-list ul {
       margin-top: 6px;
-      padding-left: 20px;
+      padding-left: 18px;
     }
     .record-list ul li {
       margin-bottom: 6px;
@@ -596,8 +846,17 @@
     }
 
     /* Section B Table */
+    .table-scroll-hint {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+      margin: 14px 0 6px;
+      letter-spacing: 0.02em;
+    }
     .table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -643,7 +902,7 @@
     footer {
       max-width: 960px;
       margin: 0 auto;
-      padding: 24px 24px 48px;
+      padding: 24px 24px calc(48px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: var(--ink-subtle);
@@ -653,15 +912,155 @@
       gap: 12px;
     }
 
-    @media (max-width: 720px) {
-      .lineage-card { padding: 18px 16px; }
-      .canvas-stage { height: 500px; }
-      .search-input { width: 155px; }
+    /* Mobile-First Refinements */
+    @media (max-width: 768px) {
+      body { font-size: 15px; line-height: 1.62; }
+
+      .topbar-inner {
+        padding: 10px 16px;
+        gap: 10px;
+        flex-wrap: nowrap;
+      }
+      .brand { font-size: 15.5px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-md);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 16px 12px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        padding: 12px 4px;
+        font-size: 15px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links a:last-child { border-bottom: none; }
+
+      .hero { padding: 26px 16px 22px; }
+      .hero-sub { font-size: 15px; margin-bottom: 20px; }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-top: 16px;
+      }
+      .stat { padding: 11px 12px; }
+      .stat-num { font-size: 18px; }
+      .stat-label { font-size: 11.5px; }
+
+      .explorer-wrap {
+        margin: 0 auto 36px;
+        padding: 0 12px;
+      }
+      .explorer-card { border-radius: 12px; }
+      .explorer-toolbar {
+        padding: 10px 12px;
+        gap: 10px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mode-switch {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .mode-btn {
+        font-size: 12.5px;
+        padding: 8px 6px;
+        text-align: center;
+      }
+      .toolbar-controls {
+        width: 100%;
+        flex-wrap: nowrap;
+      }
+      .search-input {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+        padding: 8px 11px;
+      }
+      .zoom-btn { padding: 8px 10px; }
+
+      .filter-bar {
+        padding: 9px 12px;
+        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        margin: 0 -2px;
+      }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-pill {
+        font-size: 12.5px;
+        padding: 6px 11px;
+      }
+      .legend-inline {
+        font-size: 11px;
+        gap: 12px;
+      }
+
+      .cards-view { padding: 12px 12px 18px; }
+      .person-cards { grid-template-columns: 1fr; }
+
+      .canvas-stage {
+        height: 60dvh;
+        min-height: 360px;
+        max-height: 500px;
+      }
+      .canvas-hint {
+        font-size: 11px;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 4px 8px;
+      }
+
+      /* Mobile bottom sheet inspector */
+      .inspector {
+        inset: auto 0 0 0;
+        width: 100%;
+        max-height: 84dvh;
+        border-left: none;
+        border-top: 1px solid var(--border-strong);
+        border-radius: 18px 18px 0 0;
+        transform: translateY(105%);
+      }
+      .inspector.open { transform: translateY(0); }
+      .sheet-handle { display: block; }
+      .inspector-header { padding: 10px 16px 12px; }
+      .inspector-body { padding: 14px 16px calc(22px + env(safe-area-inset-bottom)); }
+      .inspector-name { font-size: 20px; }
+      .inspector-close { width: 36px; height: 36px; }
+
+      .report-container { padding: 0 16px 56px; }
+      .section-divider { margin: 40px 0 18px; }
+      .lineage-card { padding: 16px 14px; }
+      .record-list { padding-left: 16px; }
+      .table-scroll-hint { display: block; }
+      .table-wrap { margin: 0 0 22px; }
+
+      footer { padding: 20px 16px calc(36px + env(safe-area-inset-bottom)); }
     }
+
     @media print {
-      .topbar, .explorer-toolbar, .filter-bar, .canvas-hint, .inspector { display: none !important; }
-      .canvas-stage { height: 420px; border: none; }
-      body { background: #FFFFFF; }
+      .topbar, .explorer-toolbar, .filter-bar, .canvas-hint, .inspector, .inspector-backdrop, .cards-view, .table-scroll-hint { display: none !important; }
+      .canvas-stage { display: block !important; height: 420px; border: none; }
+      body { background: #FFFFFF; color: #1C1B18; }
     }
   </style>
 </head>
@@ -670,7 +1069,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">Gnagy · Billings · Cumming · Adolphe · Friske</a>
-      <nav class="nav-links" aria-label="Report sections">
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu ☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Report sections">
         <a href="#explorer">Interactive Tree</a>
         <a href="#paternal">Gnagy &amp; Buckingham</a>
         <a href="#billings">Billings &amp; Cumming</a>
@@ -712,12 +1112,13 @@
       <div class="explorer-card">
         <div class="explorer-toolbar">
           <div class="mode-switch" role="tablist" aria-label="Diagram view mode">
-            <button id="btn-pedigree" class="mode-btn active" role="tab" aria-selected="true">Interactive Pedigree (9 Gen)</button>
-            <button id="btn-migration" class="mode-btn" role="tab" aria-selected="false">Global Migration Map (1086–Present)</button>
+            <button id="btn-cards" class="mode-btn" role="tab" aria-selected="false">Tree Cards</button>
+            <button id="btn-pedigree" class="mode-btn active" role="tab" aria-selected="true">Pedigree</button>
+            <button id="btn-migration" class="mode-btn" role="tab" aria-selected="false">Migration</button>
           </div>
           <div class="toolbar-controls">
             <input id="ancestor-search" class="search-input" type="search" placeholder="Search ancestor or place..." aria-label="Search ancestor or place" />
-            <div class="zoom-group" aria-label="Zoom controls">
+            <div id="zoom-group" class="zoom-group" aria-label="Zoom controls">
               <button id="zoom-out" class="zoom-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
               <button id="zoom-reset" class="zoom-btn" title="Fit to view">Fit</button>
               <button id="zoom-in" class="zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
@@ -740,40 +1141,21 @@
           </div>
         </div>
 
+        <div id="cards-view" class="cards-view" hidden></div>
+
         <div id="canvas-stage" class="canvas-stage">
           <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive genealogy diagram">
             <defs>
               <marker id="arrow-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7C766A"></path>
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" style="fill:var(--arrow-fill)"></path>
               </marker>
               <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9A3333"></path>
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" style="fill:var(--compiled)"></path>
               </marker>
             </defs>
             <g id="viewport"></g>
           </svg>
-          <div class="canvas-hint">Click any ancestor to inspect archival records &amp; sources · Drag to pan · Scroll to zoom</div>
-
-          <!-- Slide-over Inspector -->
-          <aside id="inspector" class="inspector" aria-label="Ancestor archival details">
-            <div class="inspector-header">
-              <div>
-                <div id="insp-badge"></div>
-                <h3 id="insp-name" class="inspector-name" style="border:none;padding:0;margin:0 0 4px;"></h3>
-                <p id="insp-role" class="inspector-role"></p>
-              </div>
-              <button id="insp-close" class="inspector-close" aria-label="Close details">&times;</button>
-            </div>
-            <div class="inspector-body">
-              <div id="insp-meta" class="meta-grid"></div>
-              <div class="inspector-section-title">Archival &amp; Historical Notes</div>
-              <p id="insp-notes" class="inspector-notes"></p>
-              <div id="insp-sources-wrap">
-                <div class="inspector-section-title">Primary Sources &amp; Links</div>
-                <ul id="insp-sources" class="source-list"></ul>
-              </div>
-            </div>
-          </aside>
+          <div id="canvas-hint" class="canvas-hint">Click any ancestor to inspect archival records &amp; sources · Drag to pan · Scroll to zoom</div>
         </div>
       </div>
     </section>
@@ -902,6 +1284,7 @@
         <strong>Methodological Boundary:</strong> The entries below are compiled secondary family trees, multi-decade archival gaps, or working hypotheses. None are promoted to primary-verified status until the exact archive record in the right-hand column is retrieved and inspected.
       </div>
 
+      <div class="table-scroll-hint">Swipe horizontally to view full table &rarr;</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -955,6 +1338,7 @@
 
       <h3 style="margin-top:32px;">Conflict &amp; Verification Flags (All 4 Resolved / Explained · Dec 28, 2026)</h3>
       <p style="font-size:14px;color:var(--ink-muted);margin:0 0 12px;">All four prior source discrepancies from the Dec 24 cross-check have now been resolved or explained using primary/contemporary evidence.</p>
+      <div class="table-scroll-hint">Swipe horizontally to view full table &rarr;</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1006,13 +1390,36 @@
     <span><a href="#top">Back to top &uarr;</a></span>
   </footer>
 
+  <!-- Slide-over Drawer (Desktop) / Bottom Sheet (Mobile) -->
+  <div id="inspector-backdrop" class="inspector-backdrop" aria-hidden="true"></div>
+  <aside id="inspector" class="inspector" aria-label="Ancestor archival details" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="inspector-header">
+      <div>
+        <div id="insp-badge"></div>
+        <h3 id="insp-name" class="inspector-name" style="border:none;padding:0;margin:0 0 4px;"></h3>
+        <p id="insp-role" class="inspector-role"></p>
+      </div>
+      <button id="insp-close" class="inspector-close" type="button" aria-label="Close details">&times;</button>
+    </div>
+    <div class="inspector-body">
+      <div id="insp-meta" class="meta-grid"></div>
+      <div class="inspector-section-title">Archival &amp; Historical Notes</div>
+      <p id="insp-notes" class="inspector-notes"></p>
+      <div id="insp-sources-wrap">
+        <div class="inspector-section-title">Primary Sources &amp; Links</div>
+        <ul id="insp-sources" class="source-list"></ul>
+      </div>
+    </div>
+  </aside>
+
   <script>
     const LINE_STYLES = {
-      root:       { fill: '#EBF2F8', stroke: '#1B3F60', text: '#142E47', label: 'Modern Generation' },
-      gnagy:      { fill: '#EFF5FA', stroke: '#235078', text: '#1A3B58', label: 'Gnagy / Kappel (Paternal)' },
-      buckingham: { fill: '#FBF2EE', stroke: '#984A2D', text: '#6D321C', label: 'Buckingham / Hunter (Paternal)' },
-      billings:   { fill: '#EEF7F2', stroke: '#215B41', text: '#16402D', label: 'Billings / Cumming (Maternal)' },
-      adolphe:    { fill: '#FBF6EC', stroke: '#8E5A14', text: '#663F0B', label: 'Adolphe / Friske (Maternal)' }
+      root:       { fill: 'var(--root-bg)', stroke: 'var(--root-stroke)', text: 'var(--ink)', label: 'Modern Generation' },
+      gnagy:      { fill: 'var(--pat-gnagy-bg)', stroke: 'var(--pat-gnagy)', text: 'var(--ink)', label: 'Gnagy / Kappel (Paternal)' },
+      buckingham: { fill: 'var(--pat-buck-bg)', stroke: 'var(--pat-buck)', text: 'var(--ink)', label: 'Buckingham / Hunter (Paternal)' },
+      billings:   { fill: 'var(--mat-bill-bg)', stroke: 'var(--mat-bill)', text: 'var(--ink)', label: 'Billings / Cumming (Maternal)' },
+      adolphe:    { fill: 'var(--mat-adol-bg)', stroke: 'var(--mat-adol)', text: 'var(--ink)', label: 'Adolphe / Friske (Maternal)' }
     };
 
     const PEOPLE = {
@@ -1434,22 +1841,68 @@
     const svg = document.getElementById('diagram-svg');
     const viewport = document.getElementById('viewport');
     const stage = document.getElementById('canvas-stage');
+    const cardsView = document.getElementById('cards-view');
+    const zoomGroup = document.getElementById('zoom-group');
+    const canvasHint = document.getElementById('canvas-hint');
     const inspector = document.getElementById('inspector');
+    const inspectorBackdrop = document.getElementById('inspector-backdrop');
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
 
-    let currentMode = 'pedigree';
+    const CARD_GROUPS = [
+      { label: 'Gen 1 · Modern', ids: ['michael'] },
+      { label: 'Gen 2 · Parents', ids: ['bob', 'tracy'] },
+      { label: 'Gen 3 · Grandparents', ids: ['larry', 'charlene', 'ernie', 'isabel'] },
+      { label: 'Gen 4 · Great-Grandparents', ids: ['seigel', 'minerva', 'curtice', 'ruth', 'robert_b', 'elizabeth_c', 'philip_a', 'paulina_f'] },
+      { label: 'Gen 5 · 2× Great-Grandparents', ids: ['m_gnagy', 'frank_b', 'walter_c'] },
+      { label: 'Gens 6–12 · Pioneer & Swiss Roots', ids: ['john_g', 'abraham_g', 'christian_m', 'johannes'] }
+    ];
+
+    const isMobileViewport = () => window.innerWidth <= 768;
+    let currentMode = isMobileViewport() ? 'cards' : 'pedigree';
     let currentFilter = 'all';
     let searchTerm = '';
     let selectedId = null;
 
     // Pan & Zoom state
     let scale = 1, tx = 0, ty = 0;
-    let isDragging = false, dragStartX = 0, dragStartY = 0;
+    let lastStageWidth = 0;
+    const activePointers = new Map();
+    let panStartX = 0, panStartY = 0;
+    let pointerDownPos = null;
+    let didDrag = false;
+    let pinchStartDist = 0, pinchStartScale = 1, pinchStartMid = { x: 0, y: 0 }, pinchStartTx = 0, pinchStartTy = 0;
+    let suppressNextClick = false;
+
+    const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (canvasHint) {
+      canvasHint.textContent = isCoarsePointer
+        ? 'Tap ancestor · Drag to pan · Pinch to zoom'
+        : 'Click any ancestor to inspect archival records & sources · Drag to pan · Scroll to zoom';
+    }
+
+    // Mobile nav menu toggle
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.textContent = isOpen ? 'Close ✕' : 'Menu ☰';
+      });
+      navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.textContent = 'Menu ☰';
+        });
+      });
+    }
 
     function applyTransform() {
       viewport.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${scale.toFixed(3)})`);
     }
 
     function fitToView() {
+      if (currentMode === 'cards') return;
       const nodes = currentMode === 'pedigree' ? PEDIGREE_NODES : MIGRATION_NODES;
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       nodes.forEach(n => {
@@ -1458,13 +1911,15 @@
         maxX = Math.max(maxX, n.x + n.w);
         maxY = Math.max(maxY, n.y + n.h);
       });
-      const pad = 42;
+      const pad = isMobileViewport() ? 24 : 42;
       const contentW = (maxX - minX) + pad * 2;
       const contentH = (maxY - minY) + pad * 2;
       const rect = stage.getBoundingClientRect();
-      scale = Math.min(rect.width / contentW, rect.height / contentH, 1.05);
+      if (!rect.width || !rect.height) return;
+      scale = Math.max(0.18, Math.min(rect.width / contentW, rect.height / contentH, 1.05));
       tx = (rect.width - (maxX - minX) * scale) / 2 - minX * scale;
       ty = (rect.height - (maxY - minY) * scale) / 2 - minY * scale;
+      lastStageWidth = rect.width;
       applyTransform();
     }
 
@@ -1486,7 +1941,58 @@
       return person.line === currentFilter || person.line === 'root';
     }
 
+    function renderCards() {
+      let total = 0;
+      const fragments = [];
+      CARD_GROUPS.forEach(group => {
+        const matchingIds = group.ids.filter(id => PEOPLE[id] && matchesFilter(PEOPLE[id]));
+        if (!matchingIds.length) return;
+        total += matchingIds.length;
+        const cardsHtml = matchingIds.map(id => {
+          const p = PEOPLE[id];
+          const st = LINE_STYLES[p.line];
+          const selectedClass = selectedId === id ? ' selected' : '';
+          const statusClass = p.verified ? '' : ' compiled';
+          const pillHtml = p.verified
+            ? '<span class="card-pill primary">Primary</span>'
+            : '<span class="card-pill compiled">Compiled</span>';
+          return `
+            <button type="button" class="person-card${statusClass}${selectedClass}" data-person-id="${id}" style="--card-accent:${st.stroke}">
+              <div class="person-card-main">
+                <div class="person-card-name">${p.name}</div>
+                <div class="person-card-sub">${p.sub}</div>
+              </div>
+              <div class="person-card-right">
+                ${pillHtml}
+                <span class="card-chevron" aria-hidden="true">&rsaquo;</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+        fragments.push(`
+          <div class="gen-group">
+            <h3 class="gen-heading" style="display:block;border-bottom:1px solid var(--border);margin:0 0 8px;padding:0 0 5px;">${group.label}</h3>
+            <div class="person-cards">${cardsHtml}</div>
+          </div>
+        `);
+      });
+
+      if (!total) {
+        cardsView.innerHTML = '<div class="cards-empty">No ancestors match your current search or filter.</div>';
+        return;
+      }
+
+      cardsView.innerHTML = `<p class="cards-summary">${total} ${total === 1 ? 'person' : 'people'} · Tap any card to inspect records &amp; sources</p>` + fragments.join('');
+      cardsView.querySelectorAll('.person-card').forEach(btn => {
+        btn.addEventListener('click', () => openInspector(btn.dataset.personId));
+      });
+    }
+
     function renderDiagram() {
+      if (currentMode === 'cards') {
+        renderCards();
+        return;
+      }
       viewport.innerHTML = '';
       const nodes = currentMode === 'pedigree' ? PEDIGREE_NODES : MIGRATION_NODES;
       const edges = currentMode === 'pedigree' ? PEDIGREE_EDGES : MIGRATION_EDGES;
@@ -1495,14 +2001,15 @@
       // Subtle track labels in Migration mode
       if (currentMode === 'migration') {
         const tracks = [
-          { y: 34, label: 'PATERNAL · GNAGY / GNÄGI (SWITZERLAND → PA → OH → IN → KS → TX)', color: '#235078' },
-          { y: 146, label: 'PATERNAL · BUCKINGHAM / HUNTER (KY / TN → WISE CO., TX → MIDLAND)', color: '#984A2D' },
-          { y: 266, label: 'MATERNAL · BILLINGS & CUMMING (SCOTLAND & LONDON/ON → SK → BC)', color: '#215B41' },
-          { y: 376, label: 'MATERNAL · ADOLPHE & FRISKE (GALICIA & VOLHYNIA → SK → BC)', color: '#8E5A14' }
+          { y: 34, label: 'PATERNAL · GNAGY / GNÄGI (SWITZERLAND → PA → OH → IN → KS → TX)', color: 'var(--pat-gnagy)' },
+          { y: 146, label: 'PATERNAL · BUCKINGHAM / HUNTER (KY / TN → WISE CO., TX → MIDLAND)', color: 'var(--pat-buck)' },
+          { y: 266, label: 'MATERNAL · BILLINGS & CUMMING (SCOTLAND & LONDON/ON → SK → BC)', color: 'var(--mat-bill)' },
+          { y: 376, label: 'MATERNAL · ADOLPHE & FRISKE (GALICIA & VOLHYNIA → SK → BC)', color: 'var(--mat-adol)' }
         ];
         tracks.forEach(t => {
           const lbl = el('text', {
-            x: 40, y: t.y, fill: t.color,
+            x: 40, y: t.y,
+            style: `fill:${t.color}`,
             'font-family': 'JetBrains Mono, monospace',
             'font-size': '10.5', 'font-weight': '500', 'letter-spacing': '0.06em'
           }, viewport);
@@ -1539,7 +2046,7 @@
         el('path', {
           d,
           fill: 'none',
-          stroke: isCompiled ? '#9A3333' : '#9E9689',
+          style: `stroke:${isCompiled ? 'var(--compiled)' : 'var(--edge-stroke)'}`,
           'stroke-width': isCompiled ? '1.6' : '1.4',
           'stroke-dasharray': isCompiled ? '5,4' : 'none',
           'marker-end': isCompiled ? 'url(#arrow-dashed)' : 'url(#arrow-solid)',
@@ -1566,15 +2073,15 @@
           width: n.w,
           height: n.h,
           rx: 9,
-          fill: p.verified ? st.fill : '#FDF3F2',
-          stroke: p.verified ? st.stroke : '#9A3333',
+          style: `fill:${p.verified ? st.fill : 'var(--compiled-bg)'};stroke:${p.verified ? st.stroke : 'var(--compiled)'}`,
           'stroke-width': selectedId === n.id ? '2.5' : '1.4',
           'stroke-dasharray': p.verified ? 'none' : '5,3'
         }, g);
 
         if (currentMode === 'migration' && n.tag) {
           const tag = el('text', {
-            x: 12, y: 17, fill: p.verified ? st.stroke : '#9A3333',
+            x: 12, y: 17,
+            style: `fill:${p.verified ? st.stroke : 'var(--compiled)'}`,
             'font-family': 'JetBrains Mono, monospace', 'font-size': '9.5', 'font-weight': '500'
           }, g);
           tag.textContent = n.tag;
@@ -1584,20 +2091,26 @@
         const subY   = currentMode === 'migration' ? 51 : 41;
 
         const title = el('text', {
-          x: 12, y: titleY, fill: '#1C1B18',
+          x: 12, y: titleY,
+          style: 'fill:var(--ink)',
           'font-family': 'Newsreader, Georgia, serif',
           'font-size': '13.5', 'font-weight': '600'
         }, g);
         title.textContent = p.name.length > 32 ? p.name.slice(0, 31) + '…' : p.name;
 
         const sub = el('text', {
-          x: 12, y: subY, fill: '#58544B',
+          x: 12, y: subY,
+          style: 'fill:var(--ink-muted)',
           'font-family': 'Plus Jakarta Sans, sans-serif',
           'font-size': '10.8'
         }, g);
         sub.textContent = p.sub.length > 38 ? p.sub.slice(0, 37) + '…' : p.sub;
 
         g.addEventListener('click', (e) => {
+          if (suppressNextClick) {
+            suppressNextClick = false;
+            return;
+          }
           e.stopPropagation();
           openInspector(n.id);
         });
@@ -1613,6 +2126,7 @@
     function openInspector(id) {
       selectedId = id;
       const p = PEOPLE[id];
+      if (!p) return;
       document.getElementById('insp-badge').innerHTML = p.verified
         ? '<span class="badge badge-primary">Primary Archival Record</span>'
         : '<span class="badge badge-compiled">Compiled Tree · Pending Spot-Check</span>';
@@ -1639,30 +2153,60 @@
       }
 
       inspector.classList.add('open');
+      inspector.setAttribute('aria-hidden', 'false');
+      inspectorBackdrop.classList.add('open');
+      inspectorBackdrop.setAttribute('aria-hidden', 'false');
       renderDiagram();
     }
 
-    document.getElementById('insp-close').addEventListener('click', () => {
+    function closeInspector() {
       inspector.classList.remove('open');
+      inspector.setAttribute('aria-hidden', 'true');
+      inspectorBackdrop.classList.remove('open');
+      inspectorBackdrop.setAttribute('aria-hidden', 'true');
       selectedId = null;
       renderDiagram();
+    }
+
+    document.getElementById('insp-close').addEventListener('click', closeInspector);
+    inspectorBackdrop.addEventListener('click', closeInspector);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (inspector.classList.contains('open')) closeInspector();
+        if (navLinks && navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.textContent = 'Menu ☰';
+        }
+      }
     });
 
-    // Mode toggle
-    document.getElementById('btn-pedigree').addEventListener('click', () => {
-      currentMode = 'pedigree';
-      document.getElementById('btn-pedigree').classList.add('active');
-      document.getElementById('btn-migration').classList.remove('active');
+    // Mode switch
+    const btnCards = document.getElementById('btn-cards');
+    const btnPedigree = document.getElementById('btn-pedigree');
+    const btnMigration = document.getElementById('btn-migration');
+
+    function setMode(mode) {
+      currentMode = mode;
+      btnCards.classList.toggle('active', mode === 'cards');
+      btnCards.setAttribute('aria-selected', String(mode === 'cards'));
+      btnPedigree.classList.toggle('active', mode === 'pedigree');
+      btnPedigree.setAttribute('aria-selected', String(mode === 'pedigree'));
+      btnMigration.classList.toggle('active', mode === 'migration');
+      btnMigration.setAttribute('aria-selected', String(mode === 'migration'));
+
+      const isCards = mode === 'cards';
+      cardsView.hidden = !isCards;
+      stage.hidden = isCards;
+      zoomGroup.hidden = isCards;
+
       renderDiagram();
-      fitToView();
-    });
-    document.getElementById('btn-migration').addEventListener('click', () => {
-      currentMode = 'migration';
-      document.getElementById('btn-migration').classList.add('active');
-      document.getElementById('btn-pedigree').classList.remove('active');
-      renderDiagram();
-      fitToView();
-    });
+      if (!isCards) requestAnimationFrame(fitToView);
+    }
+
+    btnCards.addEventListener('click', () => setMode('cards'));
+    btnPedigree.addEventListener('click', () => setMode('pedigree'));
+    btnMigration.addEventListener('click', () => setMode('migration'));
 
     // Filter pills
     document.querySelectorAll('.filter-pill').forEach(btn => {
@@ -1685,15 +2229,15 @@
       const rect = stage.getBoundingClientRect();
       const ox = cx ?? rect.width / 2;
       const oy = cy ?? rect.height / 2;
-      const next = Math.max(0.35, Math.min(2.4, scale * factor));
+      const next = Math.max(0.18, Math.min(2.6, scale * factor));
       const ratio = next / scale;
       tx = ox - (ox - tx) * ratio;
       ty = oy - (oy - ty) * ratio;
       scale = next;
       applyTransform();
     }
-    document.getElementById('zoom-in').addEventListener('click', () => zoomBy(1.22));
-    document.getElementById('zoom-out').addEventListener('click', () => zoomBy(0.82));
+    document.getElementById('zoom-in').addEventListener('click', () => zoomBy(1.24));
+    document.getElementById('zoom-out').addEventListener('click', () => zoomBy(0.8));
     document.getElementById('zoom-reset').addEventListener('click', fitToView);
 
     stage.addEventListener('wheel', (e) => {
@@ -1702,24 +2246,90 @@
       zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
     }, { passive: false });
 
+    // Multi-pointer pan & 2-finger pinch-to-zoom (works even starting on a node)
+    function pointerDist(a, b) {
+      return Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    function pointerMid(a, b, rect) {
+      return { x: ((a.x + b.x) / 2) - rect.left, y: ((a.y + b.y) / 2) - rect.top };
+    }
+
     stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.tree-node') || e.target.closest('.inspector')) return;
-      isDragging = true;
-      dragStartX = e.clientX - tx;
-      dragStartY = e.clientY - ty;
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      didDrag = false;
+      if (activePointers.size === 1) {
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+        panStartX = e.clientX - tx;
+        panStartY = e.clientY - ty;
+      } else if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const rect = stage.getBoundingClientRect();
+        pinchStartDist = Math.max(10, pointerDist(pts[0], pts[1]));
+        pinchStartScale = scale;
+        pinchStartMid = pointerMid(pts[0], pts[1], rect);
+        pinchStartTx = tx;
+        pinchStartTy = ty;
+        didDrag = true;
+      }
     });
+
     window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      tx = e.clientX - dragStartX;
-      ty = e.clientY - dragStartY;
-      applyTransform();
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 1 && pointerDownPos) {
+        const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (moved > 6) didDrag = true;
+        if (didDrag) {
+          tx = e.clientX - panStartX;
+          ty = e.clientY - panStartY;
+          applyTransform();
+        }
+      } else if (activePointers.size >= 2) {
+        const pts = Array.from(activePointers.values());
+        const rect = stage.getBoundingClientRect();
+        const dist = Math.max(10, pointerDist(pts[0], pts[1]));
+        const mid = pointerMid(pts[0], pts[1], rect);
+        const nextScale = Math.max(0.18, Math.min(2.6, pinchStartScale * (dist / pinchStartDist)));
+        const ratio = nextScale / pinchStartScale;
+        tx = mid.x - (pinchStartMid.x - pinchStartTx) * ratio;
+        ty = mid.y - (pinchStartMid.y - pinchStartTy) * ratio;
+        scale = nextScale;
+        didDrag = true;
+        applyTransform();
+      }
     });
-    window.addEventListener('pointerup', () => { isDragging = false; });
 
-    window.addEventListener('resize', fitToView);
+    function endPointer(e) {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        pointerDownPos = { x: remaining.x, y: remaining.y };
+        panStartX = remaining.x - tx;
+        panStartY = remaining.y - ty;
+      } else if (activePointers.size === 0) {
+        if (didDrag) {
+          suppressNextClick = true;
+          setTimeout(() => { suppressNextClick = false; }, 60);
+        }
+        pointerDownPos = null;
+      }
+    }
+    window.addEventListener('pointerup', endPointer);
+    window.addEventListener('pointercancel', endPointer);
 
-    renderDiagram();
-    requestAnimationFrame(fitToView);
+    // Avoid resetting zoom when iOS Safari URL bar changes viewport height
+    window.addEventListener('resize', () => {
+      if (currentMode === 'cards') return;
+      const w = stage.clientWidth;
+      if (w && Math.abs(w - lastStageWidth) > 8) {
+        fitToView();
+      }
+    });
+
+    // Initialize view mode (Tree Cards on mobile, Pedigree on desktop)
+    setMode(currentMode);
   </script>
 </body>
 </html>
